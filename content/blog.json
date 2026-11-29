@@ -1,0 +1,28 @@
+{
+  "posts": [
+    {
+      "title": "Welcome to the Cropora Spice Journal",
+      "slug": "welcome-to-the-spice-journal",
+      "theme": "spices",
+      "date": "2026-11-28",
+      "author": "Cropora Wellness Team",
+      "cover": "assets/img/range-50g.jpg",
+      "excerpt": "Why a spice brand is starting a wellness journal, and what you can expect to read here every week.",
+      "body": "Most Indian kitchens already hold a small pharmacy of flavour: a steel *masala dabba* with cumin, mustard, fenugreek and pepper. At Cropora we pack those whole spices every day, and we kept hearing the same questions from families and shopkeepers: *What is this good for? How much should I use? Is jeera water really useful?*\n\nThis journal is where we answer those questions honestly.\n\n## What you'll find here\n\n- **Spices & Health** — what everyday spices bring to a meal, explained simply.\n- **Nutrition Basics** — reading labels, building a balanced plate, portion sense.\n- **Daily Lifestyle** — small habits for busy workdays and long commutes.\n- **Kitchen Recipes** — home cooking with whole spices, Odia classics included.\n- **Sleep & Stress** — rest, calm and mindful eating.\n\n## Our promise\n\nWe write from a pharmacy and clinical-research background, so we care about evidence. When research is thin, we will say so. When a tradition is just a tradition, we will say that too.\n\n> This journal shares general information for healthy everyday living. It is not medical advice. Please speak to a doctor or registered dietitian about your own health.\n\nThank you for reading, and welcome to the Cropora family.",
+      "featured": true,
+      "draft": false
+    },
+    {
+      "title": "Pancha Phutana: Odisha's five-seed tempering",
+      "slug": "pancha-phutana-five-seed-tempering",
+      "theme": "recipes",
+      "date": "2026-11-27",
+      "author": "Cropora Kitchen",
+      "cover": "",
+      "excerpt": "Five whole seeds, one hot spoon of oil, thirty seconds. How to make and use the tempering behind dalma and tomato khatta.",
+      "body": "*Pancha phutana* (\"five seeds that crackle\") is the tempering at the heart of many Odia dishes, from **dalma** to **tomato khatta**. Four of its five seeds are in the Cropora range.\n\n## The five seeds\n\n1. Cumin (jeera)\n2. Mustard (sorisa)\n3. Fennel (pana madhuri)\n4. Fenugreek (methi)\n5. Nigella (kalonji)\n\nMix them in **equal parts** and store the blend in an airtight jar, away from sunlight.\n\n## How to temper\n\n1. Heat 1–2 teaspoons of oil or ghee until it shimmers.\n2. Add about 1 teaspoon of pancha phutana.\n3. Let the seeds crackle for 20–30 seconds, until the mustard pops and the fennel smells sweet.\n4. Add a dried red chilli and a few curry leaves if you like, then immediately add your vegetables, dal or tomatoes.\n\n## Kitchen tips\n\n- **Don't overheat.** Fenugreek turns bitter if it goes dark brown.\n- **Small batches stay fresher.** Mix only what you'll use in a month.\n- **Whole is better than powdered here.** The magic is in seeds bursting in hot oil.\n\nTry it in a simple dalma this week and tell us how it turned out.",
+      "featured": false,
+      "draft": false
+    }
+  ]
+}

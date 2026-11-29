@@ -1,0 +1,88 @@
+# Cropora Spice Journal editor (Sveltia CMS)
+# Open https://cropora.in/admin/ to write stories.
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.0.3/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: dillip10/www.cropora.in-website
+  branch: main
+
+site_url: https://cropora.in
+display_url: https://cropora.in
+
+# Photos you add to stories are saved here
+media_folder: assets/blog
+public_folder: /assets/blog
+
+collections:
+  - name: journal
+    label: Spice Journal
+    description: Write and edit the stories shown on the website's Spice Journal tab.
+    files:
+      - name: stories
+        label: Stories
+        file: content/blog.json
+        fields:
+          - name: posts
+            label: Stories
+            label_singular: Story
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title}} · {{fields.theme}} · {{fields.date}}"
+            fields:
+              - label: Title
+                name: title
+                widget: string
+
+              - label: Web address (slug)
+                name: slug
+                widget: string
+                hint: "Short and unique, lowercase words joined by hyphens, e.g. jeera-water-facts"
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Use lowercase letters, numbers and hyphens only"]
+
+              - label: Theme
+                name: theme
+                widget: select
+                hint: The journal page changes colour and icon to match the theme.
+                default: spices
+                options:
+                  - { label: "🫙 Spices & Health", value: spices }
+                  - { label: "🥗 Nutrition Basics", value: nutrition }
+                  - { label: "☀️ Daily Lifestyle", value: lifestyle }
+                  - { label: "🍲 Kitchen Recipes", value: recipes }
+                  - { label: "🌙 Sleep & Stress", value: mind }
+
+              - label: Date
+                name: date
+                widget: datetime
+                type: date
+
+              - label: Author
+                name: author
+                widget: string
+                default: Cropora Wellness Team
+
+              - label: Cover photo
+                name: cover
+                widget: image
+                required: false
+                hint: Optional. Without a photo the card shows the theme's colour and icon.
+
+              - label: Short summary
+                name: excerpt
+                widget: text
+                hint: One or two sentences shown on the story cards.
+
+              - label: Story
+                name: body
+                widget: richtext
+
+              - label: Feature at the top of the journal
+                name: featured
+                widget: boolean
+                default: false
+
+              - label: Draft (hide from the website)
+                name: draft
+                widget: boolean
+                default: false

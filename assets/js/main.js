@@ -1,0 +1,419 @@
+/* Cropora — interactions, 3D motion and animations */
+(function () {
+  "use strict";
+  var CFG = window.CROPORA || {};
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- Product data ---------- */
+  var PRODUCTS = [
+    { id: "cumin", name: "Cumin Seeds", od: "ଜିରା", hi: "जीरा", roman: "Jeera", color: "#2e7d32",
+      tag: "Tempering hero", uses: ["Tadka for dal, dalma and curries", "Jeera rice, raita and chaas", "Dry-roast and grind for masalas"] },
+    { id: "mustard", name: "Mustard Seeds", od: "ସୋରିଷ", hi: "राई", roman: "Sorisa", color: "#6b1a1a",
+      tag: "Bold & pungent", uses: ["Pancha phutana and tempering", "Pickles and mustard pastes", "Fish curries and vegetable dishes"] },
+    { id: "fennel", name: "Fennel Seeds", od: "ପାନମଧୁରୀ", hi: "सौंफ", roman: "Saunf", packRoman: "Pana Madhuri", color: "#4e9a2a",
+      tag: "Sweet & cooling", uses: ["After-meal mouth freshener", "Pancha phutana and pickles", "Sweets, chai and baked goods"] },
+    { id: "fenugreek", name: "Fenugreek Seeds", od: "ମେଥି", hi: "मेथी", roman: "Methi", color: "#c07f12",
+      tag: "Earthy & warm", uses: ["Pancha phutana tempering", "Pickles and sambar", "Soaked or sprouted in home recipes"] },
+    { id: "coriander", name: "Coriander Seeds", od: "ଧଣିଆ", hi: "धनिया", roman: "Dhaniya", color: "#6f7f22",
+      tag: "Citrusy aroma", uses: ["Roast and grind for curry powder", "Rasam, sambar and chutneys", "Pickles and spice blends"] },
+    { id: "pepper", name: "Black Pepper", od: "ଗୋଲମରିଚ", hi: "काली मिर्च", roman: "Golamaricha", color: "#262626",
+      tag: "King of spices", uses: ["Freshly cracked on eggs and soups", "Rasam, pepper chicken and garam masala", "Winter teas and kadha"] }
+  ];
+  // Absolute URL: a relative url() inside a CSS variable would resolve against the stylesheet folder.
+  var seedUrl = function (p) { return new URL("assets/img/seed-" + p.id + ".jpg", document.baseURI).href; };
+
+  /* ---------- Loader ---------- */
+  function finishLoading() {
+    var l = $(".loader");
+    if (l) l.classList.add("done");
+    document.body.classList.add("is-loaded");
+  }
+  // Don't wait for every photo: lift the curtain shortly after the page is parsed.
+  window.addEventListener("load", function () { setTimeout(finishLoading, 200); });
+  setTimeout(finishLoading, 1200);
+
+  /* ---------- Header, progress bar, back-to-top ---------- */
+  var header = $(".site-header"), bar = $(".scroll-progress"), toTop = $(".to-top"), ttBar = $(".tt-bar");
+  function onScroll() {
+    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    var p = max > 0 ? y / max : 0;
+    if (header) header.classList.toggle("scrolled", y > 30);
+    if (bar) bar.style.transform = "scaleX(" + p + ")";
+    if (toTop) toTop.classList.toggle("show", y > 600);
+    if (ttBar) ttBar.style.strokeDashoffset = String(113 - 113 * p);
+    drawJourney();
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  if (toTop) toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = $(".menu-toggle"), nav = $(".main-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    $$("a", nav).forEach(function (a) {
+      a.addEventListener("click", function () {
+        nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); document.body.style.overflow = "";
+      });
+    });
+  }
+
+  /* ---------- Active nav link ---------- */
+  var navLinks = $$('.main-nav a[href^="#"]');
+  if (navLinks.length && "IntersectionObserver" in window) {
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach(function (a) { var s = $(a.getAttribute("href")); if (s) secObs.observe(s); });
+  }
+
+  /* ---------- 3D pouch ring ---------- */
+  function pouchHTML(p, weight) {
+    weight = weight || "100g";
+    return '<div class="pouch" style="--c:' + p.color + ';--seed:url(\'' + seedUrl(p) + '\')">' +
+      '<div class="pouch-face pouch-front">' +
+        '<img class="pouch-logo" src="assets/img/logo-640.png" alt="" draggable="false">' +
+        '<span class="pouch-kicker">PREMIUM SPICES</span>' +
+        '<span class="pouch-name">' + p.name.toUpperCase() + '</span>' +
+        '<span class="pouch-local"><span class="od">' + p.od + '</span> (' + (p.packRoman || p.roman) + ')</span>' +
+        '<div class="pouch-window"></div>' +
+        '<div class="pouch-band"></div>' +
+        '<span class="pouch-net"><small>Net Wt.</small>' + weight + '</span>' +
+      '</div>' +
+      '<div class="pouch-face pouch-back">' +
+        '<img class="pouch-logo" src="assets/img/logo-640.png" alt="" draggable="false">' +
+        '<h5>' + p.name.toUpperCase() + '</h5>' +
+        '<ul><li>100% Natural</li><li>No Added Preservatives</li><li>Rich in Aroma</li><li>Keep in a cool, dry place</li></ul>' +
+        '<span class="vegmark" title="Vegetarian"></span>' +
+        '<div class="pouch-band"></div>' +
+      '</div>' +
+    '</div>';
+  }
+  // Every .ring-stage on the page gets its own spinning, draggable ring of packs.
+  $$(".ring-stage").forEach(function (stage) { buildRing(stage, stage.getAttribute("data-weight") || "100g"); });
+  function buildRing(stage, weight) {
+    var ring = $(".ring", stage), scene = $(".ring-scene", stage);
+    var n = PRODUCTS.length, step = 360 / n;
+    var radius = function () { return innerWidth < 640 ? 210 : 270; };
+    ring.innerHTML = PRODUCTS.map(function (p, i) {
+      return '<div class="pouch-slot" data-i="' + i + '">' + pouchHTML(p, weight) + "</div>";
+    }).join("");
+    var slots = $$(".pouch-slot", ring);
+    function placeSlots() {
+      var r = radius();
+      slots.forEach(function (s, i) { s.style.transform = "rotateY(" + (i * step) + "deg) translateZ(" + r + "px)"; });
+    }
+    placeSlots();
+    window.addEventListener("resize", placeSlots);
+
+    var angle = 0, vel = reduceMotion ? 0 : 0.18, auto = reduceMotion ? 0 : 0.18, dragging = false, lastX = 0, tiltX = -8, targetTiltX = -8;
+    stage.addEventListener("pointerdown", function (e) { dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener("pointermove", function (e) {
+      if (dragging) { var dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.35; angle += dx * 0.35; }
+      var rect = stage.getBoundingClientRect();
+      targetTiltX = -8 + ((e.clientY - rect.top) / rect.height - 0.5) * -16;
+    });
+    var endDrag = function () { dragging = false; };
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("pointerleave", function () { targetTiltX = -8; });
+
+    var scaleBase = function () { return innerWidth < 640 ? " scale(.82)" : ""; };
+    (function spin() {
+      if (!dragging) { vel += (auto - vel) * 0.03; angle += vel; }
+      tiltX += (targetTiltX - tiltX) * 0.08;
+      ring.style.transform = "translateZ(-" + radius() + "px) rotateY(" + angle + "deg)";
+      scene.style.transform = "rotateX(" + tiltX + "deg)" + scaleBase();
+      requestAnimationFrame(spin);
+    })();
+  }
+
+  /* ---------- Banner ring: cycle through 100 g / 50 g / 25 g packs ---------- */
+  var heroRing = $("#heroRing"), sizeBtns = $$(".size-switch button");
+  if (heroRing && sizeBtns.length) {
+    var SIZE_SCALE = { "100g": 1, "50g": 0.88, "25g": 0.76 }, SIZES = ["100g", "50g", "25g"], sizeIdx = 0, autoSize = true;
+    var ringEl = $(".ring", heroRing);
+    var setSize = function (w) {
+      sizeIdx = SIZES.indexOf(w);
+      sizeBtns.forEach(function (b) { var on = b.getAttribute("data-w") === w; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); });
+      heroRing.style.setProperty("--ps", SIZE_SCALE[w]);
+      $$(".pouch-net", heroRing).forEach(function (n) { n.innerHTML = "<small>Net Wt.</small>" + w; });
+      if (!reduceMotion) { ringEl.classList.remove("swap"); void ringEl.offsetWidth; ringEl.classList.add("swap"); }
+    };
+    sizeBtns.forEach(function (b) { b.addEventListener("click", function () { autoSize = false; setSize(b.getAttribute("data-w")); }); });
+    if (!reduceMotion) setInterval(function () { if (autoSize && !document.hidden) setSize(SIZES[(sizeIdx + 1) % SIZES.length]); }, 4000);
+  }
+
+  /* ---------- 25 g tab: tilting 3D line-up of packs ---------- */
+  var row25 = $("#packRow25");
+  if (row25) {
+    row25.innerHTML = PRODUCTS.map(function (p, i) {
+      return '<div class="scene-pack" style="--i:' + i + '"><div class="mini-scale">' + pouchHTML(p, "25g") + "</div></div>";
+    }).join("");
+    var fitPacks = function () {
+      var first = $(".scene-pack", row25), w = first ? first.offsetWidth : 0;
+      if (!w) return;
+      $$(".scene-pack .mini-scale", row25).forEach(function (m) { m.style.transform = "scale(" + (w / 190) + ")"; });
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(fitPacks).observe(row25);
+    window.addEventListener("resize", fitPacks);
+    fitPacks();
+  }
+
+  /* ---------- Hero leaves drift with the pointer (depth parallax) ---------- */
+  var heroLeaves = $$(".hero .float-leaf");
+  if (heroLeaves.length && canHover && !reduceMotion) {
+    var hx = 0, hy = 0, tx = 0, ty = 0;
+    $(".hero").addEventListener("pointermove", function (e) { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
+    (function par() {
+      hx += (tx - hx) * 0.06; hy += (ty - hy) * 0.06;
+      heroLeaves.forEach(function (l, i) { l.style.translate = (hx * (30 + i * 25)) + "px " + (hy * (20 + i * 15)) + "px"; });
+      requestAnimationFrame(par);
+    })();
+  }
+
+  /* ---------- Product range cards (flip for details) ---------- */
+  var leafSVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z"/><path d="M8 56L46 18" class="vein"/></svg>';
+  var grid = $("#productGrid");
+  if (grid) {
+    grid.innerHTML = PRODUCTS.map(function (p, i) {
+      return '<article class="flip reveal-3d" style="--c:' + p.color + ';--seed:url(\'' + seedUrl(p) + '\');transition-delay:' + (i % 6) * 0.08 + 's" tabindex="0" role="button" aria-pressed="false" aria-label="' + p.name + ' — show details">' +
+        '<div class="flip-inner">' +
+          '<div class="flip-face flip-front">' +
+            '<div class="pc-stage">' +
+              '<span class="pc-pile pile-l"></span><span class="pc-pile pile-r"></span>' +
+              '<span class="pc-leaf leaf-l">' + leafSVG + '</span><span class="pc-leaf leaf-r">' + leafSVG + '</span>' +
+              '<div class="pc-pouch"><div class="mini-scale">' + pouchHTML(p, "100g") + '</div></div>' +
+            '</div>' +
+            '<div class="pc-body">' +
+              '<h3>' + p.name + '</h3>' +
+              '<span class="pc-roman">(' + p.roman + ')</span>' +
+              '<div class="pc-sizes"><span>25 gm</span><span>50 gm</span><span>100 gm</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flip-face flip-back">' +
+            '<h3>' + p.name + '</h3>' +
+            '<p class="fb-sub"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></p>' +
+            '<h4>Kitchen uses</h4><ul>' + p.uses.map(function (u) { return "<li>" + u + "</li>"; }).join("") + '</ul>' +
+            '<h4>Packs</h4><ul><li>25 · 50 · 100 gm</li><li>Custom size for bulk orders</li></ul>' +
+            '<a href="#contact" class="btn" data-enquire="' + p.name + '">Enquire →</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    $$(".flip", grid).forEach(function (card) {
+      var flip = function () {
+        var on = card.classList.toggle("flipped");
+        card.setAttribute("aria-pressed", String(on));
+      };
+      card.addEventListener("click", function (e) { if (!e.target.closest("[data-enquire]")) flip(); });
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    });
+    $$("[data-enquire]", grid).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var box = $('#enquiryForm input[value="' + btn.getAttribute("data-enquire") + '"]');
+        if (box) box.checked = true;
+      });
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = $$(".reveal, .reveal-3d");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- 3D tilt ---------- */
+  if (canHover && !reduceMotion) {
+    $$("[data-tilt]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.classList.add("tilting");
+        el.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 12) + "deg) rotateY(" + ((px - 0.5) * 14) + "deg) translateZ(10px)";
+        el.style.setProperty("--mx", px * 100 + "%");
+        el.style.setProperty("--my", py * 100 + "%");
+      });
+      el.addEventListener("pointerleave", function () { el.classList.remove("tilting"); el.style.transform = ""; });
+    });
+
+    $$(".magnetic").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * 0.18 + "px," + (e.clientY - r.top - r.height / 2) * 0.3 + "px)";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Counters ---------- */
+  var counters = $$("[data-count]");
+  if (counters.length && "IntersectionObserver" in window) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", t0 = null;
+        co.unobserve(el);
+        if (reduceMotion || end === 0) { el.textContent = end + suf; return; }
+        (function tick(t) {
+          if (!t0) t0 = t;
+          var k = Math.min(1, (t - t0) / 1600), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          el.textContent = v + suf;
+          if (k < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { co.observe(c); });
+  }
+
+  /* ---------- Journey path draws with scroll ---------- */
+  var jPath = $(".journey-line path"), jLen = 0;
+  if (jPath && jPath.getTotalLength) {
+    jLen = jPath.getTotalLength();
+    jPath.style.strokeDasharray = jLen;
+    jPath.style.strokeDashoffset = jLen;
+  }
+  function drawJourney() {
+    if (!jLen) return;
+    var r = jPath.closest(".journey").getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight * 0.2)));
+    jPath.style.strokeDashoffset = String(jLen * (1 - Math.min(1, p * 1.4)));
+  }
+
+  /* ---------- Range tabs ---------- */
+  var rTabs = $$(".range-tabs button");
+  rTabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      rTabs.forEach(function (x) { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", String(x === b)); });
+      $$(".range-pane").forEach(function (p) { p.classList.toggle("active", p.id === b.getAttribute("data-range")); });
+    });
+  });
+
+  /* ---------- Floating seeds canvas (depth parallax) ---------- */
+  var cvs = $(".seed-canvas");
+  if (cvs && cvs.getContext && !reduceMotion) {
+    var ctx = cvs.getContext("2d"), seeds = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), mx = 0, my = 0;
+    var palette = ["#8a4a1f", "#5fb52a", "#f4a321", "#a0703a", "#1f7a2e", "#c07f12", "#3b2a1a"];
+    function size() {
+      W = cvs.clientWidth; H = cvs.clientHeight;
+      cvs.width = W * dpr; cvs.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.round(Math.min(60, W / 22));
+      seeds = [];
+      for (var i = 0; i < count; i++) {
+        seeds.push({ x: Math.random() * W, y: Math.random() * H, z: 0.3 + Math.random() * 0.9, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.02,
+          vy: 0.15 + Math.random() * 0.35, round: Math.random() < 0.4, c: palette[(Math.random() * palette.length) | 0], spin: Math.random() * Math.PI });
+      }
+    }
+    size();
+    window.addEventListener("resize", size);
+    window.addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+    var visible = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(cvs);
+    (function draw() {
+      requestAnimationFrame(draw);
+      if (!visible) return;
+      ctx.clearRect(0, 0, W, H);
+      seeds.forEach(function (s) {
+        s.y += s.vy * s.z; s.rot += s.vr; s.spin += 0.03 * s.z;
+        if (s.y > H + 20) { s.y = -20; s.x = Math.random() * W; }
+        var x = s.x + mx * 40 * s.z, y = s.y + my * 30 * s.z, sz = 3 + s.z * 5;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(s.rot);
+        ctx.globalAlpha = 0.25 + s.z * 0.45;
+        ctx.fillStyle = s.c;
+        ctx.beginPath();
+        // a seed flipping in 3D: squash its width with the spin
+        var squash = Math.abs(Math.cos(s.spin)) * 0.7 + 0.3;
+        if (s.round) ctx.ellipse(0, 0, sz * 0.7 * squash, sz * 0.7, 0, 0, Math.PI * 2);
+        else ctx.ellipse(0, 0, sz * 0.38 * squash, sz * 1.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha *= 0.5; ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.ellipse(-sz * 0.12, -sz * 0.25, sz * 0.1 * squash, sz * 0.35, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+    })();
+  }
+
+  /* ---------- WhatsApp, emails, footer ---------- */
+  var waNum = String(CFG.whatsapp || "").replace(/\D/g, "");
+  var waLink = function (text) { return "https://wa.me/" + waNum + (text ? "?text=" + encodeURIComponent(text) : ""); };
+  // The number is never written into the page or into link addresses (so it doesn't show
+  // on hover or "copy link"); the chat is opened only when someone clicks.
+  $$("[data-wa]").forEach(function (a) {
+    if (!waNum) {
+      if (a.classList.contains("wa-float")) a.style.display = "none";
+      else if (a.getAttribute("href") === "#") a.href = "#contact";
+      return;
+    }
+    if (a.getAttribute("href") === "#") a.href = "#contact";
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.open(waLink("Hello Cropora, I'd like to place an order / make an enquiry about your spices."), "_blank", "noopener");
+    });
+  });
+  $$("[data-wa-label]").forEach(function (el) { el.textContent = "Chat with us"; });
+  $$("[data-mail]").forEach(function (a) {
+    var addr = a.getAttribute("data-mail") === "sales" ? CFG.salesEmail : CFG.supportEmail;
+    if (!addr) return;
+    a.href = "mailto:" + addr;
+    var b = $("b", a);
+    if (b) b.textContent = addr;
+    else if (!a.children.length) a.textContent = addr;
+  });
+  $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  $$("[data-address]").forEach(function (el) { el.textContent = CFG.address ? "📍 " + CFG.address : ""; });
+  $$("[data-socials]").forEach(function (box) {
+    var links = [["Instagram", CFG.instagram], ["Facebook", CFG.facebook], ["YouTube", CFG.youtube]].filter(function (l) { return l[1]; });
+    if (!links.length) { box.style.display = "none"; return; }
+    links.forEach(function (l) { var a = document.createElement("a"); a.href = l[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = l[0]; box.appendChild(a); });
+  });
+
+  /* ---------- Enquiry form ---------- */
+  var form = $("#enquiryForm");
+  if (form) {
+    var note = $(".form-note", form), via = "wa";
+    $$("[data-send]", form).forEach(function (b) { b.addEventListener("click", function () { via = b.getAttribute("data-send"); }); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = form.elements, name = f.name.value.trim();
+      f.name.classList.toggle("invalid", !name);
+      if (!name) { note.textContent = "Please add your name so we know who to reply to."; f.name.focus(); return; }
+      var products = $$('input[name="products"]:checked', form).map(function (c) { return c.value; });
+      var lines = [
+        "Wholesale enquiry — Cropora",
+        "Name: " + name,
+        f.business.value.trim() ? "Business: " + f.business.value.trim() : "",
+        "Type: " + f.type.value,
+        f.city.value.trim() ? "City: " + f.city.value.trim() : "",
+        "Spices: " + (products.length ? products.join(", ") : "Full range"),
+        "Pack size: " + f.size.value,
+        f.qty.value.trim() ? "Quantity: " + f.qty.value.trim() : "",
+        f.message.value.trim() ? "Message: " + f.message.value.trim() : ""
+      ].filter(Boolean);
+      var text = lines.join("\n");
+      if (via === "wa" && waNum) {
+        window.open(waLink(text), "_blank", "noopener");
+        note.textContent = "Opening WhatsApp with your enquiry…";
+      } else {
+        location.href = "mailto:" + (CFG.salesEmail || "sales@cropora.in") + "?subject=" + encodeURIComponent("Wholesale enquiry from " + name) + "&body=" + encodeURIComponent(text);
+        note.textContent = via === "wa" ? "WhatsApp isn't set up yet — opening your email app instead." : "Opening your email app…";
+      }
+    });
+  }
+
+  onScroll();
+})();
