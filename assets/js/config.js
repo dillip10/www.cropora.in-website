@@ -10,7 +10,7 @@ window.CROPORA = {
 
   // Emails
   salesEmail: "sales@cropora.in",
-  supportEmail: "wecare@cropora.in",
+  supportEmail: "care@cropora.in",
 
   // Spice Journal stories are written at cropora.in/admin/ and saved in content/blog.json
 

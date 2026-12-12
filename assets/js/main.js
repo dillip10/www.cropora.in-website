@@ -17,7 +17,7 @@
       tag: "Sweet & cooling", uses: ["After-meal mouth freshener", "Pancha phutana and pickles", "Sweets, chai and baked goods"] },
     { id: "fenugreek", name: "Fenugreek Seeds", od: "ମେଥି", hi: "मेथी", roman: "Methi", color: "#c07f12",
       tag: "Earthy & warm", uses: ["Pancha phutana tempering", "Pickles and sambar", "Soaked or sprouted in home recipes"] },
-    { id: "coriander", name: "Coriander Seeds", od: "ଧଣିଆ", hi: "धनिया", roman: "Dhaniya", color: "#6f7f22",
+    { id: "coriander", name: "Coriander Seeds", od: "ଧନିଆ", hi: "धनिया", roman: "Dhaniya", color: "#6f7f22",
       tag: "Citrusy aroma", uses: ["Roast and grind for curry powder", "Rasam, sambar and chutneys", "Pickles and spice blends"] },
     { id: "pepper", name: "Black Pepper", od: "ଗୋଲମରିଚ", hi: "काली मिर्च", roman: "Golamaricha", color: "#262626",
       tag: "King of spices", uses: ["Freshly cracked on eggs and soups", "Rasam, pepper chicken and garam masala", "Winter teas and kadha"] }
@@ -84,7 +84,7 @@
         '<img class="pouch-logo" src="assets/img/logo-640.png" alt="" draggable="false">' +
         '<span class="pouch-kicker">PREMIUM SPICES</span>' +
         '<span class="pouch-name">' + p.name.toUpperCase() + '</span>' +
-        '<span class="pouch-local"><span class="od">' + p.od + '</span> (' + (p.packRoman || p.roman) + ')</span>' +
+        '<span class="pouch-local"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></span>' +
         '<div class="pouch-window"></div>' +
         '<div class="pouch-band"></div>' +
         '<span class="pouch-net"><small>Net Wt.</small>' + weight + '</span>' +
@@ -137,10 +137,10 @@
     })();
   }
 
-  /* ---------- Banner ring: cycle through 100 g / 50 g / 25 g packs ---------- */
+  /* ---------- Banner ring: switch between 100 g and 50 g packs ---------- */
   var heroRing = $("#heroRing"), sizeBtns = $$(".size-switch button");
   if (heroRing && sizeBtns.length) {
-    var SIZE_SCALE = { "100g": 1, "50g": 0.88, "25g": 0.76 }, SIZES = ["100g", "50g", "25g"], sizeIdx = 0, autoSize = true;
+    var SIZE_SCALE = { "100g": 1, "50g": 0.86 }, SIZES = ["100g", "50g"], sizeIdx = 0, autoSize = true;
     var ringEl = $(".ring", heroRing);
     var setSize = function (w) {
       sizeIdx = SIZES.indexOf(w);
@@ -196,15 +196,15 @@
             '</div>' +
             '<div class="pc-body">' +
               '<h3>' + p.name + '</h3>' +
-              '<span class="pc-roman">(' + p.roman + ')</span>' +
-              '<div class="pc-sizes"><span>25 gm</span><span>50 gm</span><span>100 gm</span></div>' +
+              '<span class="pc-roman"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></span>' +
+              '<div class="pc-sizes"><span>50 gm</span><span>100 gm</span><span>Bulk</span></div>' +
             '</div>' +
           '</div>' +
           '<div class="flip-face flip-back">' +
             '<h3>' + p.name + '</h3>' +
             '<p class="fb-sub"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></p>' +
             '<h4>Kitchen uses</h4><ul>' + p.uses.map(function (u) { return "<li>" + u + "</li>"; }).join("") + '</ul>' +
-            '<h4>Packs</h4><ul><li>25 · 50 · 100 gm</li><li>Custom size for bulk orders</li></ul>' +
+            '<h4>Packs</h4><ul><li>50 gm · 100 gm</li><li>Custom size for bulk orders</li></ul>' +
             '<a href="#contact" class="btn" data-enquire="' + p.name + '">Enquire →</a>' +
           '</div>' +
         '</div>' +
@@ -281,13 +281,44 @@
     counters.forEach(function (c) { co.observe(c); });
   }
 
-  /* ---------- Journey path draws with scroll ---------- */
-  var jPath = $(".journey-line path"), jLen = 0;
-  if (jPath && jPath.getTotalLength) {
+  /* ---------- Journey line: passes through the centre of every step circle, draws with scroll ---------- */
+  var jPath = $(".journey-line path"), jSvg = $(".journey-line"), jLen = 0;
+  function layoutJourney() {
+    if (!jPath || !jSvg) return;
+    var track = $(".journey-track"), orbs = $$(".journey-steps .step-orb");
+    if (!track || orbs.length < 2 || getComputedStyle(jSvg).display === "none") { jLen = 0; return; }
+    var W = track.clientWidth, H = track.clientHeight;
+    jSvg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    // Circle centres relative to the track. Summing offsetLeft/Top up to the track ignores the
+    // bobbing and reveal animations, so the line stays put while the circles move.
+    var within = function (el) {
+      var x = 0, y = 0;
+      while (el && el !== track) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+      return { x: x, y: y };
+    };
+    var pts = orbs.map(function (o) {
+      var p = within(o);
+      return { x: p.x + o.offsetWidth / 2, y: p.y + o.offsetHeight / 2 };
+    });
+    var r = orbs[0].offsetWidth / 2, amp = Math.min(46, r * 0.75);
+    // short tails in and out, then a gentle S-curve between each pair of circles
+    var d = "M" + (pts[0].x - r * 1.6).toFixed(1) + " " + (pts[0].y + amp * 0.6).toFixed(1) +
+            " Q" + (pts[0].x - r * 0.7).toFixed(1) + " " + pts[0].y.toFixed(1) + " " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], dx = (b.x - a.x) / 2, s = i % 2 ? 1 : -1;
+      d += " C" + (a.x + dx).toFixed(1) + " " + (a.y + amp * s).toFixed(1) + " " + (b.x - dx).toFixed(1) + " " + (b.y + amp * s).toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+    }
+    var last = pts[pts.length - 1];
+    d += " Q" + (last.x + r * 0.7).toFixed(1) + " " + last.y.toFixed(1) + " " + (last.x + r * 1.6).toFixed(1) + " " + (last.y + amp * 0.6).toFixed(1);
+    jPath.setAttribute("d", d);
     jLen = jPath.getTotalLength();
     jPath.style.strokeDasharray = jLen;
-    jPath.style.strokeDashoffset = jLen;
+    drawJourney();
   }
+  layoutJourney();
+  window.addEventListener("resize", layoutJourney);
+  window.addEventListener("load", layoutJourney);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutJourney);
   function drawJourney() {
     if (!jLen) return;
     var r = jPath.closest(".journey").getBoundingClientRect();

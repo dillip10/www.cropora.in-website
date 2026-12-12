@@ -23,7 +23,7 @@ To add or rename a theme, update `THEMES` in `assets/js/blog.js`, the colours in
 | Setting | What to put |
 |---|---|
 | `whatsapp` | WhatsApp Business number, digits only with country code, e.g. `919876543210`. The floating WhatsApp button appears once this is set. |
-| `salesEmail`, `supportEmail` | Already set to sales@cropora.in and wecare@cropora.in |
+| `salesEmail`, `supportEmail` | Already set to sales@cropora.in and care@cropora.in |
 | `address` | Shown in the footer |
 | `instagram`, `facebook`, `youtube` | Optional profile links |
 
