@@ -9,11 +9,11 @@
 
   /* ---------- Product data ---------- */
   var PRODUCTS = [
-    { id: "cumin", name: "Cumin Seeds", od: "ଜିରା", hi: "जीरा", roman: "Jeera", color: "#2e7d32",
+    { id: "cumin", name: "Cumin Seeds", od: "ଜିରା", hi: "जीरा", roman: "Jeera", packRoman: "Whole Jeera", color: "#185925", ink: "#1B4D1B",
       tag: "Tempering hero", uses: ["Tadka for dal, dalma and curries", "Jeera rice, raita and chaas", "Dry-roast and grind for masalas"] },
-    { id: "mustard", name: "Mustard Seeds", od: "ସୋରିଷ", hi: "राई", roman: "Sorisa", color: "#6b1a1a",
+    { id: "mustard", name: "Mustard Seeds", od: "ସୋରିଷ", hi: "सरसों", roman: "Sorisha", packRoman: "Sorisha", color: "#6b1a1a",
       tag: "Bold & pungent", uses: ["Pancha phutana and tempering", "Pickles and mustard pastes", "Fish curries and vegetable dishes"] },
-    { id: "fennel", name: "Fennel Seeds", od: "ପାନମଧୁରୀ", hi: "सौंफ", roman: "Saunf", packRoman: "Pana Madhuri", color: "#4e9a2a",
+    { id: "fennel", name: "Fennel Seeds", od: "ପାନମଧୁରୀ", hi: "सौंफ", roman: "Pana Madhuri", packRoman: "Pana Madhuri", color: "#4e9a2a",
       tag: "Sweet & cooling", uses: ["After-meal mouth freshener", "Pancha phutana and pickles", "Sweets, chai and baked goods"] },
     { id: "fenugreek", name: "Fenugreek Seeds", od: "ମେଥି", hi: "मेथी", roman: "Methi", color: "#c07f12",
       tag: "Earthy & warm", uses: ["Pancha phutana tempering", "Pickles and sambar", "Soaked or sprouted in home recipes"] },
@@ -76,26 +76,19 @@
     navLinks.forEach(function (a) { var s = $(a.getAttribute("href")); if (s) secObs.observe(s); });
   }
 
-  /* ---------- 3D pouch ring ---------- */
+  /* ---------- Pack: the real Cropora pouch ---------- */
+  // Each pack face is an image made from the real printed pack photo:
+  // assets/img/packs/<id>-<weight>.jpg (470 x 684, the 140 x 200 mm flat pack from the refined design).
+  // PACK_V changes whenever the pack images are rebuilt, so browsers never show an old cached pack.
+  var PACK_V = "5";
+  function packSrc(p, weight) { return "assets/img/packs/" + p.id + "-" + weight + ".jpg?v=" + PACK_V; }
   function pouchHTML(p, weight) {
     weight = weight || "100g";
-    return '<div class="pouch" style="--c:' + p.color + ';--seed:url(\'' + seedUrl(p) + '\')">' +
-      '<div class="pouch-face pouch-front">' +
-        '<img class="pouch-logo" src="assets/img/logo-640.png" alt="" draggable="false">' +
-        '<span class="pouch-kicker">PREMIUM SPICES</span>' +
-        '<span class="pouch-name">' + p.name.toUpperCase() + '</span>' +
-        '<span class="pouch-local"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></span>' +
-        '<div class="pouch-window"></div>' +
-        '<div class="pouch-band"></div>' +
-        '<span class="pouch-net"><small>Net Wt.</small>' + weight + '</span>' +
-      '</div>' +
-      '<div class="pouch-face pouch-back">' +
-        '<img class="pouch-logo" src="assets/img/logo-640.png" alt="" draggable="false">' +
-        '<h5>' + p.name.toUpperCase() + '</h5>' +
-        '<ul><li>100% Natural</li><li>No Added Preservatives</li><li>Rich in Aroma</li><li>Keep in a cool, dry place</li></ul>' +
-        '<span class="vegmark" title="Vegetarian"></span>' +
-        '<div class="pouch-band"></div>' +
-      '</div>' +
+    var img = '<img src="' + packSrc(p, weight) + '" alt="Cropora ' + p.name + ' ' + weight + ' pack" draggable="false">';
+    // both faces show the final pack design, so the spinning ring always shows the cup-shaped band
+    return '<div class="pouch" style="--c:' + p.color + '">' +
+      '<div class="pouch-face pouch-front pouch-photo">' + img + '</div>' +
+      '<div class="pouch-face pouch-back pouch-photo">' + img + '</div>' +
     '</div>';
   }
   // Every .ring-stage on the page gets its own spinning, draggable ring of packs.
@@ -146,7 +139,7 @@
       sizeIdx = SIZES.indexOf(w);
       sizeBtns.forEach(function (b) { var on = b.getAttribute("data-w") === w; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); });
       heroRing.style.setProperty("--ps", SIZE_SCALE[w]);
-      $$(".pouch-net", heroRing).forEach(function (n) { n.innerHTML = "<small>Net Wt.</small>" + w; });
+      $$(".pouch-photo img", heroRing).forEach(function (im) { im.src = im.getAttribute("src").replace(/-(100g|50g)\.jpg(\?.*)?$/, "-" + w + ".jpg?v=" + PACK_V); });
       if (!reduceMotion) { ringEl.classList.remove("swap"); void ringEl.offsetWidth; ringEl.classList.add("swap"); }
     };
     sizeBtns.forEach(function (b) { b.addEventListener("click", function () { autoSize = false; setSize(b.getAttribute("data-w")); }); });
