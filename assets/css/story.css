@@ -576,3 +576,7 @@
 .cs-guide .cs-bubble.is-closed { visibility: hidden; transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; }
 .cs-guide.is-away { visibility: hidden; transition: opacity .4s ease, transform .4s ease, visibility 0s linear .4s; }
 [data-cs-hunt-msg]:focus { outline: none; }
+
+/* the CROPORA card shows the full original logo (it already carries the name) */
+.cs-trio-list img.cs-trio-logo { width: 150px; height: auto; max-height: 78px; object-fit: contain; margin: -4px 0 2px; }
+@media (max-width: 767px) { .cs-trio-list img.cs-trio-logo { width: 120px; height: auto; flex-basis: 100%; object-position: left; } }
