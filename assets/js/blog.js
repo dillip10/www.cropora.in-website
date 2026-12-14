@@ -5,17 +5,17 @@
   "use strict";
 
   var THEMES = {
-    all:       { label: "All stories",      icon: "🌿", title: "Everyday food, <em>healthier habits.</em>",
+    all:       { label: "All stories",      icon: "leaf", title: "Everyday food, <em>healthier habits.</em>",
                  tag: "Small, science-minded changes to how we cook, eat and live, built around the spices already in your kitchen." },
-    spices:    { label: "Spices & Health",  icon: "🫙", title: "Spices <em>&amp; Health</em>",
+    spices:    { label: "Spices & Health",  icon: "wheat", title: "Spices <em>&amp; Health</em>",
                  tag: "What the everyday spice box brings to your plate, explained simply and honestly." },
-    nutrition: { label: "Nutrition Basics", icon: "🥗", title: "Nutrition <em>Basics</em>",
+    nutrition: { label: "Nutrition Basics", icon: "salad", title: "Nutrition <em>Basics</em>",
                  tag: "Labels, portions and balanced plates: evidence-minded food facts without the jargon." },
-    lifestyle: { label: "Daily Lifestyle",  icon: "☀️", title: "Daily <em>Lifestyle</em>",
+    lifestyle: { label: "Daily Lifestyle",  icon: "sun", title: "Daily <em>Lifestyle</em>",
                  tag: "Small habits for long workdays, busy homes and better routines." },
-    recipes:   { label: "Kitchen Recipes",  icon: "🍲", title: "Kitchen <em>Recipes</em>",
+    recipes:   { label: "Kitchen Recipes",  icon: "cooking-pot", title: "Kitchen <em>Recipes</em>",
                  tag: "Home cooking with whole spices, Odia classics included." },
-    mind:      { label: "Sleep & Stress",   icon: "🌙", title: "Sleep <em>&amp; Stress</em>",
+    mind:      { label: "Sleep & Stress",   icon: "moon", title: "Sleep <em>&amp; Stress</em>",
                  tag: "Rest, calm and mindful eating for a steadier everyday life." }
   };
   var ORDER = ["all", "spices", "nutrition", "lifestyle", "recipes", "mind"];
@@ -120,8 +120,11 @@
     var cover = safeSrc(post.cover);
     if (cover) {
       var img = el("img"); img.src = cover; img.alt = ""; img.loading = "lazy"; thumb.appendChild(img);
+    } else if (post.slug) {
+      thumb.classList.add("thumb-empty");
+      var fi = el("span", "thumb-ico"); fi.setAttribute("aria-hidden", "true"); fi.innerHTML = window.CroporaIcons ? CroporaIcons.svg("image") : ""; thumb.appendChild(fi);
     } else {
-      thumb.appendChild(el("span", "emoji", t.icon));
+      var ti = el("span", "thumb-ico"); ti.setAttribute("aria-hidden", "true"); ti.innerHTML = window.CroporaIcons ? CroporaIcons.svg(t.icon) : ""; thumb.appendChild(ti);
     }
     thumb.appendChild(el("span", "post-chip", t.label));
     a.appendChild(thumb);
@@ -150,10 +153,10 @@
 
   /* ---------- home page teaser ---------- */
   function renderHome(posts) {
-    var items = posts.slice(0, 3);
-    if (items.length < 3) {
-      ORDER.slice(1).forEach(function (k) { comingSoon(k).forEach(function (c) { if (items.length < 3) items.push(c); }); });
-    }
+    var items = posts.slice(0, posts.length >= 4 ? 4 : 2);
+    homeBox.classList.toggle("single", items.length === 1);
+    var section = homeBox.closest("section");
+    if (section) section.hidden = !items.length;
     homeBox.innerHTML = "";
     var nodes = items.map(function (p, i) { return card(p, i); });
     nodes.forEach(function (n) { homeBox.appendChild(n); });
@@ -170,7 +173,7 @@
     if (title) title.innerHTML = t.title;
     if (tag) tag.textContent = t.tag;
     if (icon) {
-      icon.textContent = t.icon;
+      icon.innerHTML = window.CroporaIcons ? CroporaIcons.svg(t.icon) : "";
       if (animate && !reduce) { icon.classList.remove("spin3d"); void icon.offsetWidth; icon.classList.add("spin3d"); }
     }
     var hero = document.getElementById("journalHero");
@@ -210,7 +213,7 @@
       var count = k === "all" ? allPosts.length : allPosts.filter(function (p) { return themeOf(p.theme) === k; }).length;
       var b = el("button");
       b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("data-key", k); b.setAttribute("data-theme", k);
-      b.appendChild(el("span", "tab-ico", THEMES[k].icon));
+      var tic = el("span", "tab-ico"); tic.setAttribute("aria-hidden", "true"); tic.innerHTML = window.CroporaIcons ? CroporaIcons.svg(THEMES[k].icon) : ""; b.appendChild(tic);
       b.appendChild(document.createTextNode(THEMES[k].label));
       b.appendChild(el("small", "", String(count)));
       b.addEventListener("click", function () {

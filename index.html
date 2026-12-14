@@ -27,7 +27,7 @@
 
   <!-- ===== Header ===== -->
   <header class="site-header">
-    <div class="container nav-wrap">
+    <div class="hero-wrap nav-wrap">
       <a href="index.html" class="brand" aria-label="Cropora home">
         <img src="assets/img/logo-640.png" alt="Cropora — Crop to Kitchen" width="160" height="83">
       </a>
@@ -36,6 +36,7 @@
         <a href="#products">Products</a>
         <a href="blog.html" class="nav-blog">Spice Journal</a>
         <a href="#story">About Us</a>
+        <a href="story.html">Our Journey</a>
         <a href="#contact">Contact</a>
       </nav>
       <a href="#contact" data-wa class="btn btn-forest nav-cta"><svg class="wa-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>Enquire on WhatsApp</a>
@@ -46,17 +47,31 @@
   <main>
     <!-- ===== Hero ===== -->
     <section class="hero" id="home">
-      <canvas class="seed-canvas" aria-hidden="true"></canvas>
-      <canvas class="seed-canvas" aria-hidden="true"></canvas>
-      <div class="hero-blob blob-a" aria-hidden="true"></div>
-      <div class="hero-blob blob-b" aria-hidden="true"></div>
-      <svg class="float-leaf leaf-1" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z" /><path d="M8 56L46 18" class="vein"/></svg>
-      <svg class="float-leaf leaf-2" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z" /><path d="M8 56L46 18" class="vein"/></svg>
-      <svg class="float-leaf leaf-3" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z" /><path d="M8 56L46 18" class="vein"/></svg>
-
-      <div class="container hero-grid">
+      <div class="hero-fx" aria-hidden="true">
+        <i class="speck" style="--x:1.9%;--w:3.1px;--h:7.1px;--c:#8a4a1f;--d:14.7s;--delay:-7.1s;--dx:-20px;--o:0.42"></i>
+        <i class="speck" style="--x:8.3%;--w:3.9px;--h:9.0px;--c:#3b2a1a;--d:12.3s;--delay:-0.8s;--dx:0px;--o:0.55"></i>
+        <i class="speck" style="--x:18.6%;--w:4.0px;--h:9.2px;--c:#8a4a1f;--d:17.7s;--delay:-10.9s;--dx:-16px;--o:0.53"></i>
+        <i class="speck" style="--x:26.8%;--w:3.3px;--h:7.6px;--c:#a0703a;--d:18.2s;--delay:-1.7s;--dx:-23px;--o:0.36"></i>
+        <i class="speck" style="--x:31.1%;--w:5.2px;--h:5.2px;--c:#3b2a1a;--d:19.5s;--delay:-12.9s;--dx:-2px;--o:0.50"></i>
+        <i class="speck" style="--x:37.0%;--w:5.8px;--h:5.8px;--c:#d99018;--d:14.8s;--delay:-11.7s;--dx:-3px;--o:0.47"></i>
+        <i class="speck" style="--x:47.0%;--w:3.5px;--h:8.0px;--c:#c07f12;--d:18.7s;--delay:-10.9s;--dx:-23px;--o:0.49"></i>
+        <i class="speck" style="--x:51.4%;--w:5.8px;--h:5.8px;--c:#3b2a1a;--d:17.0s;--delay:-11.2s;--dx:32px;--o:0.54"></i>
+        <i class="speck" style="--x:59.9%;--w:3.0px;--h:6.9px;--c:#5fb52a;--d:14.2s;--delay:-13.5s;--dx:-21px;--o:0.35"></i>
+        <i class="speck" style="--x:70.2%;--w:5.0px;--h:5.0px;--c:#c07f12;--d:15.6s;--delay:-5.2s;--dx:-3px;--o:0.51"></i>
+        <i class="speck" style="--x:75.4%;--w:4.7px;--h:4.7px;--c:#8a4a1f;--d:13.2s;--delay:-7.9s;--dx:-1px;--o:0.56"></i>
+        <i class="speck" style="--x:80.5%;--w:5.5px;--h:5.5px;--c:#8a4a1f;--d:19.2s;--delay:-13.3s;--dx:16px;--o:0.55"></i>
+        <i class="speck" style="--x:88.1%;--w:5.2px;--h:5.2px;--c:#6b8e23;--d:17.7s;--delay:-15.0s;--dx:15px;--o:0.51"></i>
+        <i class="speck" style="--x:95.9%;--w:5.7px;--h:5.7px;--c:#3b2a1a;--d:13.3s;--delay:-11.7s;--dx:-25px;--o:0.43"></i>
+        <svg class="fall-leaf" style="--x:22%;--sz:20px;--d:17s;--delay:-4s;fill:var(--leaf)" viewBox="0 0 64 64"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z"/><path d="M8 56L46 18" class="vein"/></svg>
+        <svg class="fall-leaf" style="--x:78%;--sz:16px;--d:21s;--delay:-13s;fill:var(--lime)" viewBox="0 0 64 64"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z"/><path d="M8 56L46 18" class="vein"/></svg>
+      </div>
+      <svg class="float-leaf hl-a" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z" /><path d="M8 56L46 18" class="vein"/></svg>
+      <svg class="float-leaf hl-b" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z" /><path d="M8 56L46 18" class="vein"/></svg>
+      <svg class="float-leaf hl-c" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z" /><path d="M8 56L46 18" class="vein"/></svg>
+      <svg class="float-leaf hl-d" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56C8 24 30 6 58 6c0 30-20 50-50 50z" /><path d="M8 56L46 18" class="vein"/></svg>
+      <div class="hero-wrap hero-grid">
         <div class="hero-copy">
-          <span class="trust-pill reveal"><b>45</b> years of trust · Bapu Store</span>
+          <span class="trust-badge reveal"><span class="medal"><span class="coin"><span class="coin-face">45</span><span class="coin-face back" aria-hidden="true">45</span></span></span><span class="tb-text">years of trust · Bapu Store</span></span>
           <h1 class="hero-title">
             <span class="line"><span>Premium Whole Spices</span></span>
             <span class="line"><span>for Your <em>Business</em></span></span>
@@ -66,28 +81,27 @@
             <a href="#contact" class="btn btn-forest magnetic">Request Wholesale Enquiry <span class="arrow">→</span></a>
             <a href="#products" class="btn btn-ghost magnetic">Explore Products</a>
           </div>
-          <ul class="hero-badges reveal">
-            <li><span class="badge-ring"><svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 12c0-3.5 2.5-6.5 7-6.5 0 4-3 6.5-7 6.5z"/></svg></span>100%<br>Natural</li>
-            <li><span class="badge-ring"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M4 4l16 16"/></svg></span>No Added<br>Preservatives</li>
-            <li><span class="badge-ring"><svg viewBox="0 0 24 24"><path d="M9 20c-2-3 2-5 0-8s2-5 0-8"/><path d="M15 20c-2-3 2-5 0-8s2-5 0-8"/></svg></span>Rich in<br>Aroma</li>
+          <ul class="hero-trust reveal">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 12c0-3.5 2.5-6.5 7-6.5 0 4-3 6.5-7 6.5z"/></svg>100% Natural</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M4 4l16 16"/></svg>No Added Preservatives</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20c-2-3 2-5 0-8s2-5 0-8"/><path d="M15 20c-2-3 2-5 0-8s2-5 0-8"/></svg>Rich in Aroma</li>
           </ul>
         </div>
 
         <div class="hero-visual">
           <div class="ring-stage hero-ring" data-weight="100g" id="heroRing" aria-label="Rotating 3D display of Cropora spice packs">
             <div class="stage-glow" aria-hidden="true"></div>
-            <div class="ring-scene"><div class="ring"></div></div>
-            <div class="stage-floor" aria-hidden="true"></div>
-            <p class="stage-hint">Drag to spin <span>↔</span></p>
+            <div class="ring-scene"><div class="ring"></div><div class="pack-shadow" aria-hidden="true"></div></div>
+            <p class="stage-hint">Drag or use the arrows</p>
           </div>
+          <button type="button" class="ring-arrow prev" data-dir="-1" aria-label="Previous pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="ring-arrow next" data-dir="1" aria-label="Next pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="size-switch" role="group" aria-label="Pack size shown">
-            <button type="button" data-w="100g" class="active">100 g</button>
-            <button type="button" data-w="50g">50 g</button>
+            <button type="button" data-w="100g" class="active" aria-pressed="true">100 g</button>
+            <button type="button" data-w="50g" aria-pressed="false">50 g</button>
           </div>
         </div>
       </div>
-
-      <a href="#marquee" class="scroll-cue" aria-label="Scroll down"><span></span></a>
     </section>
 
     <!-- ===== Marquee ===== -->
@@ -113,37 +127,44 @@
       <div class="container story-grid">
         <div class="story-visual reveal-3d">
           <div class="tilt-card photo-card" data-tilt>
-            <img src="assets/img/cumin-mustard-packs.jpg" alt="Cropora cumin seeds 50 g and mustard seeds 100 g packs" loading="lazy">
+            <img src="assets/img/cropora-packs-fan.jpg?v=1" alt="The six Cropora 100 g spice packs fanned out: coriander, fenugreek, cumin, mustard, fennel and black pepper" width="1600" height="1100" loading="lazy">
             <div class="photo-shine" aria-hidden="true"></div>
           </div>
-          <div class="story-stamp" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-49,0 a49,49 0 1,1 98,0 a49,49 0 1,1 -98,0"/></defs><text><textPath href="#circ">CROP TO KITCHEN · FAMILY OWNED · </textPath></text></svg>
-            <img src="assets/img/logo-640.png" alt="">
+          <div class="stamp-3d" aria-hidden="true">
+            <div class="stamp-float">
+              <div class="story-stamp">
+                <svg class="stamp-rings" viewBox="0 0 156 156"><circle cx="78" cy="78" r="71.25"/><circle cx="78" cy="78" r="66.25"/></svg>
+                <svg class="stamp-text" viewBox="0 0 156 156"><defs><path id="stampPath" d="M78,22.5 a55.5,55.5 0 1,1 0,111.0 a55.5,55.5 0 1,1 0,-111.0"/></defs><text textLength="348.7" lengthAdjust="spacing"><textPath href="#stampPath">FAMILY OWNED <tspan class="dot">•</tspan> 65+ YEARS <tspan class="dot">•</tspan> CROP TO KITCHEN <tspan class="dot">•</tspan>&#160;</textPath></text></svg>
+                <span class="stamp-sheen"></span>
+                <img class="stamp-logo" src="assets/img/logo-640.png" alt="" width="84" height="44">
+              </div>
+            </div>
           </div>
         </div>
         <div class="story-copy">
           <span class="eyebrow reveal">Our Story</span>
           <h2 class="section-title reveal">A family trade, <em>packed with care.</em></h2>
-          <p class="reveal">Cropora is born from <strong>Bapu Store</strong> — our family's GST-registered wholesale business in Odisha, trusted by local retailers and families for <strong>45 years</strong>. We saw how much quality is lost between the farm and the kitchen shelf, so we decided to pack our own.</p>
+          <p class="reveal">Cropora is born from <strong>Bapu Store</strong> — our family's GST-registered wholesale business in Odisha, trusted by local retailers and families for <strong>45 years</strong>. It carries on a family trade that our grandfather began more than 65 years ago with a bicycle and a bullock cart. We saw how much quality is lost between the farm and the kitchen shelf, so we decided to pack our own.</p>
           <p class="reveal">Today three generations share the work: the family wholesale network distributes, our own packing unit cleans and packs every batch, and a supply-chain engineer and a pharmacy professional bring process discipline and food-safety thinking to every pack.</p>
+          <p class="reveal story-journey"><a href="story.html" class="btn btn-ghost">Follow our journey: from crop to kitchen <span class="arrow" aria-hidden="true">→</span></a></p>
           <div class="family-cards">
             <article class="family-card reveal-3d" data-tilt>
-              <span class="fc-ico">🏪</span>
+              <span class="ico fc-ico" aria-hidden="true"><svg class="lucide lucide-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span>
               <h3>Bapu Store</h3>
               <p>45 years of trusted wholesale trade: the roots and the distribution reach behind Cropora.</p>
             </article>
             <article class="family-card reveal-3d" data-tilt>
-              <span class="fc-ico">🏭</span>
+              <span class="ico fc-ico" aria-hidden="true"><svg class="lucide lucide-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span>
               <h3>Family Packing Unit</h3>
               <p>Cleaning, sorting and sealing under one roof, run by our family with strict hygiene.</p>
             </article>
             <article class="family-card reveal-3d" data-tilt>
-              <span class="fc-ico">⚙️</span>
+              <span class="ico fc-ico" aria-hidden="true"><svg class="lucide lucide-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
               <h3>Supply-Chain Led</h3>
               <p>Founded by a mechanical engineer and supply-chain consultant — consistent quality, on-time supply.</p>
             </article>
             <article class="family-card reveal-3d" data-tilt>
-              <span class="fc-ico">🩺</span>
+              <span class="ico fc-ico" aria-hidden="true"><svg class="lucide lucide-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
               <h3>Wellness Minded</h3>
               <p>Co-led by an M.Pharm professional with 6+ years in clinical research and drug safety.</p>
             </article>
@@ -167,22 +188,22 @@
           </svg>
           <ol class="journey-steps">
             <li class="step reveal-3d">
-              <div class="step-orb"><span>🌾</span></div>
+              <span class="ico step-orb" aria-hidden="true"><svg class="lucide lucide-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span>
               <h3>1. Sourced</h3>
               <p>Whole spices selected from trusted growers and markets through our family trade network.</p>
             </li>
             <li class="step reveal-3d">
-              <div class="step-orb"><span>🧹</span></div>
+              <span class="ico step-orb" aria-hidden="true"><svg class="lucide lucide-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>
               <h3>2. Cleaned &amp; Sorted</h3>
               <p>Stones, dust and broken grains removed so only bold, aromatic seeds go forward.</p>
             </li>
             <li class="step reveal-3d">
-              <div class="step-orb"><span>📦</span></div>
+              <span class="ico step-orb" aria-hidden="true"><svg class="lucide lucide-package-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg></span>
               <h3>3. Hygienically Packed</h3>
               <p>Sealed in our family unit into 50 g and 100 g packs, or custom sizes for bulk orders.</p>
             </li>
             <li class="step reveal-3d">
-              <div class="step-orb"><span>🚚</span></div>
+              <span class="ico step-orb" aria-hidden="true"><svg class="lucide lucide-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
               <h3>4. Delivered</h3>
               <p>Supplied to retailers, distributors and kitchens through the Bapu Store network.</p>
             </li>
@@ -263,15 +284,15 @@
         </div>
         <div class="range-stage reveal-3d">
           <figure class="range-pane active" id="r100">
-            <div class="tilt-card wide" data-tilt><img src="assets/img/range-100g.jpg?v=2" alt="Cropora 100 g spice packs: cumin, mustard, fennel, fenugreek, coriander and black pepper" loading="lazy"><div class="photo-shine"></div></div>
+            <div class="showcase" data-showcase><div class="showcase-sway"><div class="showcase-card"><img src="assets/img/range-100g.jpg?v=2" alt="Cropora 100 g spice packs: cumin, mustard, fennel, fenugreek, coriander and black pepper" loading="lazy"><span class="showcase-sheen" aria-hidden="true"></span></div></div></div>
             <figcaption>100 g — the everyday kitchen pack, our best seller for kirana and supermarket shelves.</figcaption>
           </figure>
           <figure class="range-pane" id="r50">
-            <div class="tilt-card wide" data-tilt><img src="assets/img/range-50g.jpg?v=2" alt="Cropora 50 g spice packs in six varieties" loading="lazy"><div class="photo-shine"></div></div>
+            <div class="showcase" data-showcase><div class="showcase-sway"><div class="showcase-card"><img src="assets/img/range-50g.jpg?v=2" alt="Cropora 50 g spice packs in six varieties" loading="lazy"><span class="showcase-sheen" aria-hidden="true"></span></div></div></div>
             <figcaption>50 g — our affordable smaller pack that moves fast at counters, in rural markets and with first-time buyers.</figcaption>
           </figure>
           <figure class="range-pane" id="rbulk">
-            <div class="bulk-card">
+            <div class="showcase" data-showcase><div class="showcase-sway"><div class="showcase-card bulk-card">
               <div class="bulk-sacks" aria-hidden="true">
                 <div class="sack s1"><span>CUMIN</span></div>
                 <div class="sack s2"><span>PEPPER</span></div>
@@ -282,7 +303,8 @@
                 <p>Ordering in bulk? We customise the pack size to your requirement, from larger retail packs to loose bulk for hotels and caterers. Tell us the quantity and size you need and we'll plan the batch.</p>
                 <a href="#contact" class="btn btn-primary">Discuss bulk supply</a>
               </div>
-            </div>
+              <span class="showcase-sheen" aria-hidden="true"></span>
+            </div></div></div>
           </figure>
         </div>
       </div>
@@ -298,7 +320,7 @@
           <div class="counters">
             <div class="counter reveal"><strong data-count="45" data-suffix="+">0</strong><span>Years of trust (Bapu Store)</span></div>
             <div class="counter reveal"><strong data-count="6">0</strong><span>Whole spices</span></div>
-            <div class="counter reveal"><strong data-count="2">0</strong><span>Retail pack sizes</span></div>
+            <div class="counter reveal"><strong class="counter-text">50 g, 100 g &amp; Bulk</strong><span>Retail &amp; Wholesale Packs</span></div>
             <div class="counter reveal"><strong data-count="100" data-suffix="%">0</strong><span>Natural</span></div>
           </div>
         </div>
@@ -320,10 +342,10 @@
           <p class="section-lead reveal">We work business-to-business. Share your requirement and we'll send a price list for your volume.</p>
         </div>
         <div class="partner-grid">
-          <article class="partner reveal-3d" data-tilt><div class="p-ico">🛒</div><h3>Retailers &amp; Kirana</h3><p>Ready-to-sell 50 g and 100 g packs with attractive margins.</p></article>
-          <article class="partner reveal-3d" data-tilt><div class="p-ico">🚛</div><h3>Distributors &amp; Wholesalers</h3><p>Carton-level supply and territory partnerships.</p></article>
-          <article class="partner reveal-3d" data-tilt><div class="p-ico">🍽️</div><h3>Hotels, Caterers &amp; Restaurants</h3><p>Bulk whole spices with consistent quality, batch after batch.</p></article>
-          <article class="partner reveal-3d" data-tilt><div class="p-ico">🏬</div><h3>Supermarkets &amp; Online Sellers</h3><p>Shelf-ready, barcoded packs and a growing range.</p></article>
+          <article class="partner reveal-3d" data-tilt><span class="ico p-ico" aria-hidden="true"><svg class="lucide lucide-shopping-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span><h3>Retailers &amp; Kirana</h3><p>Ready-to-sell 50 g and 100 g packs with attractive margins.</p></article>
+          <article class="partner reveal-3d" data-tilt><span class="ico p-ico" aria-hidden="true"><svg class="lucide lucide-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><h3>Distributors &amp; Wholesalers</h3><p>Carton-level supply and territory partnerships.</p></article>
+          <article class="partner reveal-3d" data-tilt><span class="ico p-ico" aria-hidden="true"><svg class="lucide lucide-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><h3>Hotels, Caterers &amp; Restaurants</h3><p>Bulk whole spices with consistent quality, batch after batch.</p></article>
+          <article class="partner reveal-3d" data-tilt><span class="ico p-ico" aria-hidden="true"><svg class="lucide lucide-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><h3>Supermarkets &amp; Online Sellers</h3><p>Shelf-ready, barcoded packs and a growing range.</p></article>
         </div>
         <ol class="process">
           <li class="reveal"><b>1</b><span>Send enquiry</span></li>
@@ -331,6 +353,9 @@
           <li class="reveal"><b>3</b><span>Get your quote</span></li>
           <li class="reveal"><b>4</b><span>Regular supply</span></li>
         </ol>
+        <div class="process-cta reveal">
+          <a href="#enquiryForm" class="btn btn-forest magnetic">Request Samples &amp; Price List <span class="arrow">→</span></a>
+        </div>
       </div>
     </section>
 
@@ -345,7 +370,7 @@
           </div>
           <a href="blog.html" class="btn btn-primary reveal">Visit the Blog →</a>
         </div>
-        <div class="post-grid" id="homePosts"><!-- filled by blog.js --></div>
+        <div class="post-grid home-grid" id="homePosts"><!-- filled by blog.js: published stories only --></div>
       </div>
     </section>
 
@@ -357,16 +382,18 @@
           <h2 class="section-title reveal">Let's stock your <em>shelves.</em></h2>
           <p class="reveal">Tell us what you need — we usually reply within one working day.</p>
           <ul class="contact-list">
-            <li class="reveal"><a href="#" data-wa class="c-item wa"><span class="c-ico">💬</span><span><small>WhatsApp Business</small><b data-wa-label>Chat with us</b></span></a></li>
-            <li class="reveal"><a href="mailto:sales@cropora.in" data-mail="sales" class="c-item"><span class="c-ico">📦</span><span><small>Sales &amp; wholesale</small><b>sales@cropora.in</b></span></a></li>
-            <li class="reveal"><a href="mailto:care@cropora.in" data-mail="support" class="c-item"><span class="c-ico">🤝</span><span><small>Customer care</small><b>care@cropora.in</b></span></a></li>
+            <li class="reveal"><a href="#" data-wa class="c-item wa"><span class="ico c-ico" aria-hidden="true"><svg class="lucide lucide-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span><small>WhatsApp Business</small><b data-wa-label>Chat with us</b></span></a></li>
+            <li class="reveal"><a href="tel:+918895176964" data-phone class="c-item"><span class="ico c-ico" aria-hidden="true"><svg class="lucide lucide-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><small>Phone</small><b data-phone-label>+91 88951 76964</b></span></a></li>
+            <li class="reveal"><a href="mailto:sales@cropora.in" data-mail="sales" class="c-item"><span class="ico c-ico" aria-hidden="true"><svg class="lucide lucide-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span><small>Sales &amp; wholesale</small><b>sales@cropora.in</b></span></a></li>
+            <li class="reveal"><a href="mailto:care@cropora.in" data-mail="support" class="c-item"><span class="ico c-ico" aria-hidden="true"><svg class="lucide lucide-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span><span><small>Customer care</small><b>care@cropora.in</b></span></a></li>
           </ul>
         </div>
         <form class="enquiry reveal-3d" id="enquiryForm" novalidate>
           <h3>Wholesale enquiry</h3>
+          <p class="req-note"><span class="req" aria-hidden="true">*</span> Required fields</p>
           <div class="field-row">
-            <label>Your name<input name="name" required autocomplete="name"></label>
-            <label>Business name<input name="business" autocomplete="organization"></label>
+            <label><span>Your name<span class="req" aria-hidden="true">*</span></span><input name="name" required aria-required="true" autocomplete="name"></label>
+            <label><span>Business name<span class="req" aria-hidden="true">*</span></span><input name="business" required aria-required="true" autocomplete="organization"></label>
           </div>
           <div class="field-row">
             <label>Business type
@@ -379,7 +406,7 @@
                 <option>Other</option>
               </select>
             </label>
-            <label>City / District<input name="city" autocomplete="address-level2"></label>
+            <label><span>City / District<span class="req" aria-hidden="true">*</span></span><input name="city" required aria-required="true" autocomplete="address-level2"></label>
           </div>
           <fieldset class="chips">
             <legend>Spices needed</legend>
@@ -397,7 +424,8 @@
             <label>Approx. quantity<input name="qty" placeholder="e.g. 20 cartons / month"></label>
           </div>
           <label>Message<textarea name="message" rows="3" placeholder="Anything else we should know?"></textarea></label>
-          <p class="form-note" role="status" aria-live="polite"></p>
+          <p class="form-note" role="alert" aria-live="assertive"></p>
+          <div class="form-success" role="status" aria-live="polite" hidden><span class="ico" aria-hidden="true"><svg class="lucide lucide-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><div><b class="fs-title">Thank you!</b><p class="fs-text"></p></div></div>
           <div class="form-actions">
             <button type="submit" class="btn btn-wa" data-send="wa">Send on WhatsApp</button>
             <button type="submit" class="btn btn-ghost" data-send="mail">Send by Email</button>
@@ -414,25 +442,34 @@
       <div class="footer-brand">
         <img src="assets/img/logo-640.png" alt="Cropora — Crop to Kitchen" width="180" height="94" loading="lazy">
         <p>Cropora™ is a brand of Bapu Store, serving with 45 years of trust. Premium whole spices, carefully sourced and hygienically packed in Odisha by Monorama Sahoo Industry.</p>
+        <div class="socials" data-socials></div>
       </div>
       <div>
         <h4>Explore</h4>
-        <a href="#story">Our Story</a><a href="#products">Products</a><a href="#wholesale">Wholesale</a><a href="blog.html">Wellness Blog</a>
+        <a href="#story">Our Story</a><a href="story.html">Our Journey</a><a href="#products">Products</a><a href="#wholesale">Wholesale</a><a href="blog.html">Wellness Blog</a>
       </div>
       <div>
-        <h4>Contact</h4>
-        <a href="mailto:sales@cropora.in" data-mail="sales">sales@cropora.in</a>
-        <a href="mailto:care@cropora.in" data-mail="support">care@cropora.in</a>
-        <a href="#" data-wa>WhatsApp Business</a>
-        <span class="addr" data-address></span>
+        <h4>Compliance &amp; Quality</h4>
+        <ul class="foot-list">
+          <li><svg class="lucide lucide-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>FSSAI Licensed</span></li>
+          <li><svg class="lucide lucide-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>GST Registered</span></li>
+          <li><svg class="lucide lucide-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Barcoded Retail Packs</span></li>
+          <li><svg class="lucide lucide-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Hygienic Packing Unit</span></li>
+        </ul>
       </div>
-      <div class="socials" data-socials>
-        <h4>Follow</h4>
+      <div class="foot-contact">
+        <h4>Contact</h4>
+        <a href="mailto:sales@cropora.in" data-mail="sales"><span class="ico" aria-hidden="true"><svg class="lucide lucide-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="ft">sales@cropora.in</span></a>
+        <a href="mailto:care@cropora.in" data-mail="support"><span class="ico" aria-hidden="true"><svg class="lucide lucide-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span><span class="ft">care@cropora.in</span></a>
+        <a href="tel:+918895176964" data-phone><span class="ico" aria-hidden="true"><svg class="lucide lucide-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="ft" data-phone-label>+91 88951 76964</span></a>
+        <a href="#" data-wa><span class="ico" aria-hidden="true"><svg class="lucide lucide-message-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="ft">WhatsApp Business</span></a>
+        <span class="addr" data-address></span>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© <span data-year></span> Cropora · cropora.in</span>
-      <span>Crop to Kitchen 🌿</span>
+      <nav class="legal-links" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a></nav>
+      <span class="signoff">Crop to Kitchen <svg class="lucide lucide-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg></span>
     </div>
   </footer>
 
@@ -445,6 +482,7 @@
   </button>
 
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/icons.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/blog.js"></script>
 </body>

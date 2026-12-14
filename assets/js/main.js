@@ -37,12 +37,16 @@
 
   /* ---------- Header, progress bar, back-to-top ---------- */
   var header = $(".site-header"), bar = $(".scroll-progress"), toTop = $(".to-top"), ttBar = $(".tt-bar");
+  var waFloat = $(".wa-float"), heroEl = $(".hero");
+  // past 500px, and never while most of the hero is still on screen
+  function waShowAt() { return Math.max(500, heroEl ? heroEl.offsetHeight * 0.8 : 0); }
   function onScroll() {
     var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
     var p = max > 0 ? y / max : 0;
     if (header) header.classList.toggle("scrolled", y > 30);
     if (bar) bar.style.transform = "scaleX(" + p + ")";
     if (toTop) toTop.classList.toggle("show", y > 600);
+    if (waFloat) waFloat.classList.toggle("show", y > waShowAt());
     if (ttBar) ttBar.style.strokeDashoffset = String(113 - 113 * p);
     drawJourney();
   }
@@ -52,16 +56,29 @@
   /* ---------- Mobile menu ---------- */
   var toggle = $(".menu-toggle"), nav = $(".main-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var menuLinks = $$("a", nav);
+    var setMenu = function (open, returnFocus) {
+      nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.style.overflow = open ? "hidden" : "";
+      if (open && menuLinks[0]) setTimeout(function () { menuLinks[0].focus(); }, 60);
+      if (!open && returnFocus) toggle.focus();
+    };
+    toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("open"), true); });
+    menuLinks.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) {
+      if (!nav.classList.contains("open")) return;
+      if (e.key === "Escape") { e.preventDefault(); setMenu(false, true); return; }
+      if (e.key !== "Tab") return;
+      // keep keyboard focus inside the open menu: the close button plus the menu links
+      var items = [toggle].concat(menuLinks), i = items.indexOf(document.activeElement);
+      if (i === -1) { e.preventDefault(); items[0].focus(); }
+      else if (e.shiftKey && i === 0) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
     });
-    $$("a", nav).forEach(function (a) {
-      a.addEventListener("click", function () {
-        nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); document.body.style.overflow = "";
-      });
-    });
+    // resized back to the desktop layout while open: don't leave the page scroll-locked
+    window.addEventListener("resize", function () { if (innerWidth > 1000 && nav.classList.contains("open")) setMenu(false); });
   }
 
   /* ---------- Active nav link ---------- */
@@ -96,7 +113,8 @@
   function buildRing(stage, weight) {
     var ring = $(".ring", stage), scene = $(".ring-scene", stage);
     var n = PRODUCTS.length, step = 360 / n;
-    var radius = function () { return innerWidth < 640 ? 210 : 270; };
+    var big = stage.classList.contains("hero-ring");   // hero packs are 22% larger, so the ring is wider
+    var radius = function () { return innerWidth < 640 ? (big ? 240 : 210) : (big ? 320 : 270); };
     ring.innerHTML = PRODUCTS.map(function (p, i) {
       return '<div class="pouch-slot" data-i="' + i + '">' + pouchHTML(p, weight) + "</div>";
     }).join("");
@@ -109,7 +127,16 @@
     window.addEventListener("resize", placeSlots);
 
     var angle = 0, vel = reduceMotion ? 0 : 0.18, auto = reduceMotion ? 0 : 0.18, dragging = false, lastX = 0, tiltX = -8, targetTiltX = -8;
-    stage.addEventListener("pointerdown", function (e) { dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId); });
+    var AUTO = auto, target = null, resumeAt = 0;
+    // Arrow buttons beside the ring: turn exactly one pack, then pause the auto-spin for a few seconds
+    function go(dir) {
+      var base = target !== null ? target : angle;
+      target = dir > 0 ? step * Math.floor((base - step * 0.2) / step) : step * Math.ceil((base + step * 0.2) / step);
+      vel = 0; auto = 0; resumeAt = Date.now() + 5000;
+    }
+    var host = stage.parentElement;
+    $$(".ring-arrow", host).forEach(function (b) { b.addEventListener("click", function () { go(+b.getAttribute("data-dir")); }); });
+    stage.addEventListener("pointerdown", function (e) { dragging = true; target = null; lastX = e.clientX; stage.setPointerCapture(e.pointerId); });
     stage.addEventListener("pointermove", function (e) {
       if (dragging) { var dx = e.clientX - lastX; lastX = e.clientX; vel = dx * 0.35; angle += dx * 0.35; }
       var rect = stage.getBoundingClientRect();
@@ -122,7 +149,13 @@
 
     var scaleBase = function () { return innerWidth < 640 ? " scale(.82)" : ""; };
     (function spin() {
-      if (!dragging) { vel += (auto - vel) * 0.03; angle += vel; }
+      if (target !== null) {
+        var d = target - angle; angle += d * (reduceMotion ? 1 : 0.12);
+        if (Math.abs(d) < 0.05) { angle = target; target = null; }
+      } else if (!dragging) {
+        if (resumeAt && Date.now() > resumeAt) { auto = AUTO; resumeAt = 0; }
+        vel += (auto - vel) * 0.03; angle += vel;
+      }
       tiltX += (targetTiltX - tiltX) * 0.08;
       ring.style.transform = "translateZ(-" + radius() + "px) rotateY(" + angle + "deg)";
       scene.style.transform = "rotateX(" + tiltX + "deg)" + scaleBase();
@@ -143,23 +176,12 @@
       if (!reduceMotion) { ringEl.classList.remove("swap"); void ringEl.offsetWidth; ringEl.classList.add("swap"); }
     };
     sizeBtns.forEach(function (b) { b.addEventListener("click", function () { autoSize = false; setSize(b.getAttribute("data-w")); }); });
-    if (!reduceMotion) setInterval(function () { if (autoSize && !document.hidden) setSize(SIZES[(sizeIdx + 1) % SIZES.length]); }, 4000);
-  }
-
-  /* ---------- 25 g tab: tilting 3D line-up of packs ---------- */
-  var row25 = $("#packRow25");
-  if (row25) {
-    row25.innerHTML = PRODUCTS.map(function (p, i) {
-      return '<div class="scene-pack" style="--i:' + i + '"><div class="mini-scale">' + pouchHTML(p, "25g") + "</div></div>";
-    }).join("");
-    var fitPacks = function () {
-      var first = $(".scene-pack", row25), w = first ? first.offsetWidth : 0;
-      if (!w) return;
-      $$(".scene-pack .mini-scale", row25).forEach(function (m) { m.style.transform = "scale(" + (w / 190) + ")"; });
-    };
-    if ("ResizeObserver" in window) new ResizeObserver(fitPacks).observe(row25);
-    window.addEventListener("resize", fitPacks);
-    fitPacks();
+    var showcase = heroRing.closest(".hero-visual") || heroRing, holding = false;
+    showcase.addEventListener("pointerenter", function () { holding = true; });
+    showcase.addEventListener("pointerleave", function () { holding = false; });
+    showcase.addEventListener("focusin", function () { holding = true; });
+    showcase.addEventListener("focusout", function (e) { if (!showcase.contains(e.relatedTarget)) holding = false; });
+    if (!reduceMotion) setInterval(function () { if (autoSize && !holding && !document.hidden) setSize(SIZES[(sizeIdx + 1) % SIZES.length]); }, 4000);
   }
 
   /* ---------- Hero leaves drift with the pointer (depth parallax) ---------- */
@@ -179,7 +201,7 @@
   var grid = $("#productGrid");
   if (grid) {
     grid.innerHTML = PRODUCTS.map(function (p, i) {
-      return '<article class="flip reveal-3d" style="--c:' + p.color + ';--seed:url(\'' + seedUrl(p) + '\');transition-delay:' + (i % 6) * 0.08 + 's" tabindex="0" role="button" aria-pressed="false" aria-label="' + p.name + ' — show details">' +
+      return '<article class="flip reveal-3d" style="--c:' + p.color + ';--seed:url(\'' + seedUrl(p) + '\');transition-delay:' + (i % 6) * 0.08 + 's">' +
         '<div class="flip-inner">' +
           '<div class="flip-face flip-front">' +
             '<div class="pc-stage">' +
@@ -190,14 +212,16 @@
             '<div class="pc-body">' +
               '<h3>' + p.name + '</h3>' +
               '<span class="pc-roman"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></span>' +
-              '<div class="pc-sizes"><span>50 gm</span><span>100 gm</span><span>Bulk</span></div>' +
+              '<div class="pc-sizes"><span>50 g</span><span>100 g</span><span>Bulk</span></div>' +
+              '<button type="button" class="pc-cue" aria-expanded="false" aria-controls="fb-' + p.id + '" aria-label="' + p.name + ': view kitchen uses">View uses <span class="arrow" aria-hidden="true">→</span></button>' +
             '</div>' +
           '</div>' +
-          '<div class="flip-face flip-back">' +
+          '<div class="flip-face flip-back" id="fb-' + p.id + '" inert>' +
+            '<button type="button" class="fb-close" aria-label="Back to the ' + p.name + ' card">← Back</button>' +
             '<h3>' + p.name + '</h3>' +
             '<p class="fb-sub"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></p>' +
             '<h4>Kitchen uses</h4><ul>' + p.uses.map(function (u) { return "<li>" + u + "</li>"; }).join("") + '</ul>' +
-            '<h4>Packs</h4><ul><li>50 gm · 100 gm</li><li>Custom size for bulk orders</li></ul>' +
+            '<h4>Packs</h4><ul><li>50 g · 100 g</li><li>Custom size for bulk orders</li></ul>' +
             '<a href="#contact" class="btn" data-enquire="' + p.name + '">Enquire →</a>' +
           '</div>' +
         '</div>' +
@@ -205,12 +229,19 @@
     }).join("");
 
     $$(".flip", grid).forEach(function (card) {
-      var flip = function () {
-        var on = card.classList.toggle("flipped");
-        card.setAttribute("aria-pressed", String(on));
+      var front = $(".flip-front", card), back = $(".flip-back", card), cue = $(".pc-cue", card), close = $(".fb-close", card);
+      // the face that is turned away is made inert, so keyboard and screen-reader users only meet the visible side
+      var setFlip = function (on, moveFocus) {
+        card.classList.toggle("flipped", on);
+        cue.setAttribute("aria-expanded", String(on));
+        if (on) { front.setAttribute("inert", ""); back.removeAttribute("inert"); }
+        else { back.setAttribute("inert", ""); front.removeAttribute("inert"); }
+        if (moveFocus) (on ? close : cue).focus({ preventScroll: true });
       };
-      card.addEventListener("click", function (e) { if (!e.target.closest("[data-enquire]")) flip(); });
-      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+      cue.addEventListener("click", function (e) { e.stopPropagation(); setFlip(true, true); });
+      close.addEventListener("click", function (e) { e.stopPropagation(); setFlip(false, true); });
+      // mouse / touch convenience: a click anywhere else on the card turns it too
+      card.addEventListener("click", function (e) { if (!e.target.closest("a, button")) setFlip(!card.classList.contains("flipped"), false); });
     });
     $$("[data-enquire]", grid).forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -243,6 +274,44 @@
         el.style.setProperty("--my", py * 100 + "%");
       });
       el.addEventListener("pointerleave", function () { el.classList.remove("tilting"); el.style.transform = ""; });
+    });
+
+    /* Our Story seal: on hover, tilt toward the cursor (up to ±14deg) */
+    $$(".stamp-3d").forEach(function (wrap) {
+      var seal = $(".story-stamp", wrap);
+      wrap.addEventListener("pointermove", function (e) {
+        var r = wrap.getBoundingClientRect();
+        var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        wrap.classList.add("is-tilting");
+        seal.style.setProperty("--rx", ((0.5 - py) * 28).toFixed(2) + "deg");
+        seal.style.setProperty("--ry", ((px - 0.5) * 28).toFixed(2) + "deg");
+      });
+      wrap.addEventListener("pointerleave", function () {
+        wrap.classList.remove("is-tilting");
+        seal.style.removeProperty("--rx"); seal.style.removeProperty("--ry");
+      });
+    });
+
+    /* Pack-size showcase: tilt up to ±6deg (X) / ±8deg (Y) toward the cursor; eases back on leave */
+    $$("[data-showcase]").forEach(function (wrap) {
+      var card = $(".showcase-card", wrap);
+      if (!card) return;
+      wrap.addEventListener("pointermove", function (e) {
+        var r = wrap.getBoundingClientRect();   // the untransformed container, so the maths isn't skewed by the tilt
+        var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        wrap.classList.add("is-tilting");
+        card.style.setProperty("--rx", ((0.5 - py) * 12).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((px - 0.5) * 16).toFixed(2) + "deg");
+        card.style.setProperty("--sx", ((0.5 - px) * 36).toFixed(1) + "px");   // shadow falls away from the raised side
+        card.style.setProperty("--sy", ((0.5 - py) * 20).toFixed(1) + "px");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      });
+      wrap.addEventListener("pointerleave", function () {
+        wrap.classList.remove("is-tilting");
+        ["--rx", "--ry", "--sx", "--sy"].forEach(function (k) { card.style.removeProperty(k); });
+      });
     });
 
     $$(".magnetic").forEach(function (b) {
@@ -328,7 +397,7 @@
     });
   });
 
-  /* ---------- Floating seeds canvas (depth parallax) ---------- */
+  /* ---------- Floating seeds canvas (depth parallax): Spice Journal page header ---------- */
   var cvs = $(".seed-canvas");
   if (cvs && cvs.getContext && !reduceMotion) {
     var ctx = cvs.getContext("2d"), seeds = [], W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), mx = 0, my = 0;
@@ -375,8 +444,9 @@
   /* ---------- WhatsApp, emails, footer ---------- */
   var waNum = String(CFG.whatsapp || "").replace(/\D/g, "");
   var waLink = function (text) { return "https://wa.me/" + waNum + (text ? "?text=" + encodeURIComponent(text) : ""); };
-  // The number is never written into the page or into link addresses (so it doesn't show
-  // on hover or "copy link"); the chat is opened only when someone clicks.
+  // The WhatsApp number is not written into any link address (so it doesn't show on hover or
+  // "copy link"); the chat opens only when someone clicks. It is still readable in config.js:
+  // a static site can't keep it secret. The same number is shown on purpose as CFG.phone.
   $$("[data-wa]").forEach(function (a) {
     if (!waNum) {
       if (a.classList.contains("wa-float")) a.style.display = "none";
@@ -394,12 +464,22 @@
     var addr = a.getAttribute("data-mail") === "sales" ? CFG.salesEmail : CFG.supportEmail;
     if (!addr) return;
     a.href = "mailto:" + addr;
-    var b = $("b", a);
+    var b = $("b, .ft", a);
     if (b) b.textContent = addr;
     else if (!a.children.length) a.textContent = addr;
   });
+  var phone = String(CFG.phone || "").trim();
+  $$("[data-phone]").forEach(function (a) {
+    if (!phone) { var li = a.closest("li"); (li || a).style.display = "none"; return; }
+    a.href = "tel:" + phone.replace(/[^\d+]/g, "");
+    var lab = $("[data-phone-label]", a); if (lab) lab.textContent = phone;
+  });
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
-  $$("[data-address]").forEach(function (el) { el.textContent = CFG.address ? "📍 " + CFG.address : ""; });
+  $$("[data-address]").forEach(function (el) {
+    if (!CFG.address) { el.textContent = ""; return; }
+    el.innerHTML = window.CroporaIcons ? CroporaIcons.box("map-pin") : "";
+    var t = document.createElement("span"); t.className = "ft"; t.textContent = CFG.address; el.appendChild(t);
+  });
   $$("[data-socials]").forEach(function (box) {
     var links = [["Instagram", CFG.instagram], ["Facebook", CFG.facebook], ["YouTube", CFG.youtube]].filter(function (l) { return l[1]; });
     if (!links.length) { box.style.display = "none"; return; }
@@ -409,33 +489,47 @@
   /* ---------- Enquiry form ---------- */
   var form = $("#enquiryForm");
   if (form) {
-    var note = $(".form-note", form), via = "wa";
+    var note = $(".form-note", form), success = $(".form-success", form), via = "wa";
+    $$("input[required]", form).forEach(function (inp) {
+      inp.addEventListener("input", function () { if (inp.value.trim()) { inp.classList.remove("invalid"); inp.setAttribute("aria-invalid", "false"); } });
+    });
     $$("[data-send]", form).forEach(function (b) { b.addEventListener("click", function () { via = b.getAttribute("data-send"); }); });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = form.elements, name = f.name.value.trim();
-      f.name.classList.toggle("invalid", !name);
-      if (!name) { note.textContent = "Please add your name so we know who to reply to."; f.name.focus(); return; }
+      var missing = ["name", "business", "city"].filter(function (k) {
+        var bad = !f[k].value.trim();
+        f[k].classList.toggle("invalid", bad); f[k].setAttribute("aria-invalid", String(bad));
+        return bad;
+      });
+      success.hidden = true;
+      if (missing.length) { note.textContent = "Please fill in the required fields marked *."; f[missing[0]].focus(); return; }
+      note.textContent = "";
       var products = $$('input[name="products"]:checked', form).map(function (c) { return c.value; });
       var lines = [
         "Wholesale enquiry — Cropora",
         "Name: " + name,
-        f.business.value.trim() ? "Business: " + f.business.value.trim() : "",
+        "Business: " + f.business.value.trim(),
         "Type: " + f.type.value,
-        f.city.value.trim() ? "City: " + f.city.value.trim() : "",
+        "City: " + f.city.value.trim(),
         "Spices: " + (products.length ? products.join(", ") : "Full range"),
         "Pack size: " + f.size.value,
         f.qty.value.trim() ? "Quantity: " + f.qty.value.trim() : "",
         f.message.value.trim() ? "Message: " + f.message.value.trim() : ""
       ].filter(Boolean);
       var text = lines.join("\n");
+      var app;
       if (via === "wa" && waNum) {
         window.open(waLink(text), "_blank", "noopener");
-        note.textContent = "Opening WhatsApp with your enquiry…";
+        app = "WhatsApp";
       } else {
         location.href = "mailto:" + (CFG.salesEmail || "sales@cropora.in") + "?subject=" + encodeURIComponent("Wholesale enquiry from " + name) + "&body=" + encodeURIComponent(text);
-        note.textContent = via === "wa" ? "WhatsApp isn't set up yet — opening your email app instead." : "Opening your email app…";
+        app = "your email app";
       }
+      // Inline confirmation. The site has no server: the enquiry is handed to WhatsApp / email, where it is sent.
+      $(".fs-title", success).textContent = "Thank you, " + name + "!";
+      $(".fs-text", success).textContent = "Your enquiry is ready in " + app + ". Press Send there and our team will reply within one working day.";
+      success.hidden = false;
     });
   }
 

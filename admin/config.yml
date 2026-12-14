@@ -46,11 +46,11 @@ collections:
                 hint: The journal page changes colour and icon to match the theme.
                 default: spices
                 options:
-                  - { label: "🫙 Spices & Health", value: spices }
-                  - { label: "🥗 Nutrition Basics", value: nutrition }
-                  - { label: "☀️ Daily Lifestyle", value: lifestyle }
-                  - { label: "🍲 Kitchen Recipes", value: recipes }
-                  - { label: "🌙 Sleep & Stress", value: mind }
+                  - { label: "Spices & Health", value: spices }
+                  - { label: "Nutrition Basics", value: nutrition }
+                  - { label: "Daily Lifestyle", value: lifestyle }
+                  - { label: "Kitchen Recipes", value: recipes }
+                  - { label: "Sleep & Stress", value: mind }
 
               - label: Date
                 name: date

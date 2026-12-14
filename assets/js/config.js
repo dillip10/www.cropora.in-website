@@ -8,6 +8,10 @@ window.CROPORA = {
   // It is never shown as text on the site; buttons and the enquiry form open a chat with it.
   whatsapp: "918895176964",
 
+  // Phone number shown on the site (Get in Touch and footer) and used for tap-to-call.
+  // Leave "" to hide the phone cards.
+  phone: "+91 88951 76964",
+
   // Emails
   salesEmail: "sales@cropora.in",
   supportEmail: "care@cropora.in",
