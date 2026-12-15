@@ -93,6 +93,79 @@
     navLinks.forEach(function (a) { var s = $(a.getAttribute("href")); if (s) secObs.observe(s); });
   }
 
+  /* ---------- Section links: land exactly under the header ---------- */
+  // The header shrinks once the page scrolls, and photos / blog cards further up can still be
+  // loading while the page glides to a section. So every jump aims below the slim header, then
+  // checks again when the scroll stops and corrects itself if the page moved underneath it.
+  var siteHeader = $(".site-header");
+  var slimHeaderH = function () {
+    if (!siteHeader) return 0;
+    var had = siteHeader.classList.contains("scrolled"), logo = $(".brand img", siteHeader);
+    siteHeader.style.transition = "none"; if (logo) logo.style.transition = "none";
+    siteHeader.classList.add("scrolled");
+    var hh = siteHeader.offsetHeight;
+    if (!had) siteHeader.classList.remove("scrolled");
+    void siteHeader.offsetHeight;
+    siteHeader.style.transition = ""; if (logo) logo.style.transition = "";
+    return hh;
+  };
+  var headerGap = slimHeaderH();
+  var syncHeaderGap = function () { headerGap = slimHeaderH(); document.documentElement.style.scrollPaddingTop = headerGap + "px"; };
+  syncHeaderGap();
+  window.addEventListener("resize", syncHeaderGap);
+
+  var settleTimer = null;
+  var stopSettle = function () { if (settleTimer) { clearInterval(settleTimer); settleTimer = null; } };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, function (e) { if (ev !== "mousedown" || !e.target.closest("a")) stopSettle(); }, { passive: true });
+  });
+  var targetY = function (el) {
+    var maxY = document.documentElement.scrollHeight - innerHeight;
+    var y = el.id === "home" ? 0 : el.getBoundingClientRect().top + window.scrollY - headerGap;
+    return Math.max(0, Math.min(Math.round(y), maxY));
+  };
+  var goToSection = function (el, smooth) {
+    stopSettle();
+    // a link to something inside a section (e.g. the enquiry form): show the whole section when it fits the screen
+    var sec = el.closest("section");
+    if (sec && sec !== el && sec.offsetHeight <= innerHeight - headerGap + 2) el = sec;
+    var behavior = smooth && !reduceMotion ? "smooth" : "auto";
+    window.scrollTo({ top: targetY(el), behavior: behavior });
+    var started = Date.now(), lastY = -1, still = 0, fixes = 0;
+    settleTimer = setInterval(function () {
+      var y = window.scrollY;
+      still = Math.abs(y - lastY) < 1 ? still + 1 : 0;
+      lastY = y;
+      if (still >= 2) {
+        var want = targetY(el);
+        if (Math.abs(want - y) > 2 && fixes < 8) { fixes++; still = 0; window.scrollTo({ top: want, behavior: "auto" }); }
+        else if (Date.now() - started > 2500) stopSettle();
+      }
+      if (Date.now() - started > 6000) stopSettle();
+    }, 120);
+  };
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest("a[href*='#']");
+    if (!a || a.target === "_blank") return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || url.search !== location.search || !url.hash || url.hash === "#") return;
+    var el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    if (history.pushState && location.hash !== url.hash) history.pushState(null, "", url.hash);
+    goToSection(el, true);
+  });
+  // arriving from another page (e.g. blog.html -> index.html#contact): line up again once the page has loaded
+  var hashTarget = function () { var id = location.hash.slice(1); return id ? document.getElementById(decodeURIComponent(id)) : null; };
+  if (hashTarget()) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var lineUp = function () { var el = hashTarget(); if (el) goToSection(el, false); };
+    requestAnimationFrame(lineUp);
+    window.addEventListener("load", lineUp);
+  }
+  window.addEventListener("popstate", function () { var el = hashTarget(); if (el) goToSection(el, false); });
+
   /* ---------- Pack: the real Cropora pouch ---------- */
   // Each pack face is an image made from the real printed pack photo:
   // assets/img/packs/<id>-<weight>.jpg (470 x 684, the 140 x 200 mm flat pack from the refined design).
@@ -547,8 +620,10 @@
         window.open(waLink(text), "_blank", "noopener");
         app = "WhatsApp";
       } else {
-        location.href = "mailto:" + (CFG.salesEmail || "sales@cropora.in") + "?subject=" + encodeURIComponent("Wholesale enquiry from " + name) + "&body=" + encodeURIComponent(text);
-        app = "your email app";
+        var mailTo = CFG.salesEmail || "sales@cropora.in", subject = "Wholesale enquiry from " + name;
+        // contact-help.js: a new Gmail message on computers, the mail app on phones
+        if (window.croporaMail) app = window.croporaMail(mailTo, subject, text);
+        else { location.href = "mailto:" + mailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text); app = "your email app"; }
       }
       // Inline confirmation. The site has no server: the enquiry is handed to WhatsApp / email, where it is sent.
       $(".fs-title", success).textContent = "Thank you, " + name + "!";

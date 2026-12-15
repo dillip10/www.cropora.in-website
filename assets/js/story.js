@@ -163,7 +163,8 @@
     /* ---------- 4b. Story guide: a Cropora family member who talks you through it ---------- */
     var store = (function () { try { return window.sessionStorage; } catch (e) { return null; } })();
     var guide = $(".cs-guide"), bubble = guide && $(".cs-bubble", guide), sayEl = guide && $("[data-cs-say]", guide),
-        guyBtn = guide && $(".cs-guy-btn", guide), mobileMQ = window.matchMedia("(max-width: 767px)");
+        guyBtn = guide && $(".cs-guy-btn", guide), mobileMQ = window.matchMedia("(max-width: 767px)"),
+        tuckMQ = window.matchMedia("(max-width: 1000px)");   // phones and tablets: no room beside the text for the guide
     var sayTimer = 0, waveTimer = 0, lastLine = "", speaker = "young";
     var guys = guide ? $$(".cs-guy", guide) : [];
     function setSpeaker(who) {
@@ -190,10 +191,11 @@
       if (open) sayTimer = setTimeout(function () { openBubble(false); }, mobileMQ.matches ? 6500 : 8500);  // tuck away after a moment; tap the character to see it again
       openedAt = open ? Date.now() : 0; openedY = window.scrollY;
     }
-    // on phones the bubble covers the text, so it also tucks away once the reader scrolls on
+    // on phones and tablets the bubble sits over the text, so it also tucks away once the reader scrolls on
+    // (laptops and desktops give the guide its own lane beside the content, see story.css)
     var openedAt = 0, openedY = 0;
     function onScrollTuck() {
-      if (openedAt && mobileMQ.matches && Date.now() - openedAt > 1500 && Math.abs(window.scrollY - openedY) > 140) openBubble(false);
+      if (openedAt && tuckMQ.matches && Date.now() - openedAt > 1500 && Math.abs(window.scrollY - openedY) > 140) openBubble(false);
     }
     window.addEventListener("scroll", onScrollTuck, { passive: true });
     offs.push(function () { window.removeEventListener("scroll", onScrollTuck); });
@@ -431,6 +433,18 @@
       var y0 = scenes[0].getBoundingClientRect().bottom + y - V.rootTop - (mobile ? 24 : 60);
       var y1 = soil.getBoundingClientRect().top + y - V.rootTop + 30;          // where the roots begin
       var cx = mobile ? 26 : W / 2, amp = mobile ? 7 : 30, step = mobile ? 240 : 320;
+      // desktop: run the vine down the gap between picture and text. On laptops the content leaves
+      // a lane on the right for the guide, so that gap is left of the page centre (and narrower).
+      var inner = !mobile && $(".cs-inner");
+      if (inner) {
+        var ir = inner.getBoundingClientRect(), ics = getComputedStyle(inner), rl = root.getBoundingClientRect().left;
+        var cols = ics.gridTemplateColumns.split(" ").map(parseFloat);
+        var left = ir.left - rl + parseFloat(ics.paddingLeft);
+        if (cols.length === 3 && cols.every(function (c) { return c > 0; })) {
+          cx = left + cols[0] + cols[1] / 2;
+          amp = Math.max(6, Math.min(30, cols[1] / 2 - 8));
+        }
+      }
 
       var d = "M" + cx + " " + y0, cy = y0, side = 1, tail = y1 - (mobile ? 260 : 200);
       while (cy + step < tail) {

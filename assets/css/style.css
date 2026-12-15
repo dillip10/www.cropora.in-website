@@ -415,7 +415,9 @@ p { margin: 0 0 1rem; }
 [data-tilt].tilting { transition: transform .08s linear, box-shadow .3s; }
 
 /* ---------- Story ---------- */
-.story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 70px; align-items: center; }
+/* photo top lines up with the "Our Story" heading (not centred lower down beside the text) */
+.story-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 70px; align-items: start; }
+.story-visual { margin-top: 6px; }
 .story-visual { position: relative; }
 .photo-card { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); position: relative; }
 .photo-card img { aspect-ratio: 1600/1100; height: auto; object-fit: cover; width: 100%; transform: scale(1.04); }
@@ -455,7 +457,8 @@ p { margin: 0 0 1rem; }
 .story-copy p { color: var(--muted); }
 .story-copy strong { color: var(--forest); }
 .story-journey { margin: 6px 0 26px; }
-.family-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px; }
+/* the four family cards sit in one row under the photo and story text (two per row on tablets and phones) */
+.family-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
 .family-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px -22px rgba(15,77,28,.5); }
 .family-card:hover { box-shadow: var(--shadow); }
 .fc-ico { transform: translateZ(30px); }
@@ -590,7 +593,7 @@ button.pc-cue { display: inline-flex; align-items: center; justify-content: cent
   box-shadow: var(--sx) calc(26px + var(--sy)) 56px -22px rgba(52, 36, 12, .42), calc(var(--sx) * .3) calc(8px + var(--sy) * .3) 18px -10px rgba(52, 36, 12, .22);
   transition: transform .35s ease-out, box-shadow .35s ease-out; }
 .showcase.is-tilting .showcase-card { transition: transform .12s linear, box-shadow .12s linear; }
-.showcase-card > img { display: block; width: 100%; }
+.showcase-card > img { display: block; width: 100%; height: auto; }
 /* glossy sheen: a soft highlight at the cursor plus a diagonal glare band that slides with the tilt */
 .showcase-sheen { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .35s ease-out;
   background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .32), transparent 42%),
@@ -653,6 +656,8 @@ button.pc-cue { display: inline-flex; align-items: center; justify-content: cent
 /* Home "Cropora Wellness": two published stories side by side */
 .post-grid.home-grid { grid-template-columns: repeat(2, 1fr); max-width: 896px; margin-inline: auto; }
 .post-grid.home-grid.single { grid-template-columns: 1fr; max-width: 440px; }
+/* keeps the space for the stories while they load, so links to sections below don't land short */
+.post-grid.home-grid:empty { min-height: 380px; }
 .post-card:hover .post-thumb img { transform: scale(1.08); }
 .post-thumb .thumb-ico { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; filter: drop-shadow(0 8px 10px rgba(0,0,0,.22)); transition: transform .8s var(--ease); }
 .post-thumb .thumb-ico svg { width: 64px; height: 64px; }
@@ -687,8 +692,8 @@ button.pc-cue { display: inline-flex; align-items: center; justify-content: cent
 .enquiry .invalid { border-color: #c0392b; }
 .chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips legend { font-size: .82rem; font-weight: 600; color: var(--forest); margin-bottom: 8px; padding: 0; }
-.chips label { display: block; }
-.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label { display: block; position: relative; }
+.chips input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .chips span { display: inline-flex; align-items: center; gap: .4em; padding: .5em 1em; border-radius: 999px; border: 1.5px solid var(--line); background: var(--cream); font-weight: 500; cursor: pointer; transition: all .3s var(--ease); }
 .chips span:hover { border-color: rgba(30, 86, 49, .45); }
 /* small checkmark, hidden until the pill is selected */
@@ -760,6 +765,9 @@ button.pc-cue { display: inline-flex; align-items: center; justify-content: cent
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top svg { position: absolute; inset: 0; transform: rotate(-90deg); }
 .to-top circle { fill: none; stroke-width: 3; }
+/* laptops and desktops: the header (logo, Home) is always on screen and the top bar shows progress,
+   so the back-to-top button is left to phones and tablets, where it doesn't sit on the content */
+@media (min-width: 1001px) { .to-top { display: none; } }
 .tt-track { stroke: var(--cream-2); }
 .tt-bar { stroke: var(--leaf); stroke-dasharray: 113; stroke-dashoffset: 113; stroke-linecap: round; }
 
@@ -899,6 +907,7 @@ body[data-theme] .journal-hero,
   .trust-item:nth-child(3) { border-left: 0; }
 }
 @media (max-width: 1000px) {
+  .family-cards { grid-template-columns: repeat(2, 1fr); }
   .menu-toggle { display: grid; gap: 5px; margin-left: auto; width: 46px; height: 46px; place-content: center; border: 0; border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); cursor: pointer; }
   .menu-toggle span { width: 22px; height: 2px; background: var(--forest); border-radius: 2px; transition: transform .4s var(--ease), opacity .3s; }
   .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -987,6 +996,139 @@ body[data-theme] .journal-hero,
 }
 
 /* ---------- Reduced motion ---------- */
+/* =========================================================
+   Laptop screens (wide but short, e.g. 13.3" laptops at 125-150% display scaling:
+   about 1280-1536 x 600-760 of page area) and full-HD desktops. Each section is sized so its heading and
+   its main content fit on one screen under the header.
+   ========================================================= */
+@media (min-width: 1001px) and (max-height: 1200px) {
+  .wa-float { right: 12px; bottom: 14px; width: 50px; height: 50px; }
+  .wa-float svg { width: 26px; }
+  .site-header { padding: 8px 0; }
+  .site-header.scrolled { padding: 3px 0; }
+  .brand img { width: 128px; }
+  .site-header.scrolled .brand img { width: 108px; }
+
+  .section { padding: clamp(36px, 7vh, 120px) 0; }
+  .products { padding-bottom: clamp(20px, 3vh, 70px); }
+  .products-extra { padding-top: clamp(20px, 3vh, 70px); }
+  .section-head { margin-bottom: clamp(18px, 3.5vh, 56px); }
+  .section-title { font-size: clamp(1.8rem, 6.2vh, 3.2rem); margin-bottom: 10px; }
+  .section-lead { font-size: .98rem; }
+  .eyebrow { margin-bottom: 8px; }
+
+  /* hero: title and pack ring sized to the screen height */
+  .hero { padding: 86px 0 18px; min-height: 0; }
+  .hero-title { font-size: clamp(2.4rem, 9vh, 4.6rem); }
+  .hero-ring { height: min(490px, 62vh); }
+
+  /* Our Story: photo and text side by side, family cards in a row below */
+  .story-grid { gap: 48px; }
+  .story-copy p { font-size: .93rem; line-height: 1.58; margin-bottom: .65em; }
+  .story-journey { margin: 4px 0 0; }
+  .family-cards { margin-top: clamp(14px, 2.5vh, 40px); }
+  /* compact family cards: icon beside the title */
+  .family-card { padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
+  .family-card .fc-ico { width: 34px; height: 34px; border-radius: 10px; }
+  .family-card .fc-ico svg { width: 19px; height: 19px; }
+  .family-card h3 { margin: 0; }
+  .family-card p { grid-column: 1 / -1; margin-top: 8px; font-size: .85rem; }
+
+  /* journey: smaller step circles */
+  .step-orb.ico { width: clamp(80px, 15vh, 120px); height: clamp(80px, 15vh, 120px); margin-bottom: 14px; }
+  .step p { font-size: .88rem; }
+
+  /* why choose Cropora */
+  .why-grid { gap: 40px; }
+  .why-card { padding: 16px 20px; }
+  .why-card p { font-size: .86rem; line-height: 1.5; }
+  .why-grid .section-lead, .why-copy p { font-size: .94rem; }
+  .counters { gap: 12px; margin-top: clamp(14px, 2.5vh, 30px); }
+  .counter { padding: 14px 18px; }
+  .counter strong { font-size: clamp(1.9rem, 5.5vh, 2.6rem); }
+
+  /* partner with us */
+  .partner { padding: 18px 14px; }
+  .partner p { font-size: .85rem; line-height: 1.5; }
+  .process { margin-top: clamp(16px, 3vh, 60px); }
+  .process-cta { margin-top: clamp(16px, 3vh, 40px); }
+
+  /* journal teaser: picture beside the text, so both stories fit under the heading */
+  .post-grid.home-grid { max-width: 1100px; }
+  /* the cover keeps its own wide shape (16:10), framed inside the card, so the whole picture shows */
+  .post-grid.home-grid .post-card { flex-direction: row; align-items: center; padding: 12px; }
+  .post-grid.home-grid .post-thumb { flex: 0 0 50%; aspect-ratio: 16 / 10; border-radius: 14px; }
+  .post-grid.home-grid .post-chip { top: 10px; left: 10px; }
+  .post-grid.home-grid .post-body { padding: 4px 8px 4px 18px; align-self: stretch; justify-content: center; }
+  .post-grid.home-grid .post-body h3 { font-size: 1.08rem; }
+  .post-grid.home-grid .post-body p { font-size: .86rem; line-height: 1.5; }
+  .post-grid.home-grid .post-more { margin-top: 4px; }
+
+  /* Our Story: a slightly narrower photo, wider text (fewer lines) */
+  .story-grid { grid-template-columns: .74fr 1.26fr; gap: 40px; }
+  .story { padding-block: clamp(26px, 5vh, 120px); }
+  .family-card p { font-size: .82rem; line-height: 1.5; }
+
+  /* pack sizes: title and size tabs on one line; photo cropped to the packs and sized to the screen */
+  /* the whole block (title, tabs, photo, caption) shares the photo's width, so all edges line up */
+  .range .container { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 24px;
+    width: min(1200px, 100% - 40px, calc((100vh - 330px) * 2.55)); }
+  .range .section-title { white-space: nowrap; }
+  .range-tabs { flex-wrap: nowrap; }
+  .range-tabs button { padding: .6em 1.15em; font-size: .86rem; white-space: nowrap; }
+  .range .section-head, .range-tabs { margin-bottom: clamp(14px, 3vh, 30px); }
+  .range-stage { grid-column: 1 / -1; }
+
+  .range-pane .showcase-card > img { aspect-ratio: 2000 / 784; object-fit: cover; object-position: 50% 50%; }
+  .range-pane figcaption { margin-top: 12px; }
+  /* bulk & custom: same frame size as the 100 g / 50 g photos */
+  .bulk-card { aspect-ratio: 2000 / 784; padding: 20px 40px; grid-template-columns: .9fr 1.1fr; gap: 30px; }
+  .bulk-card h3 { font-size: 1.45rem; margin-bottom: 8px; }
+  .bulk-card p { font-size: .9rem; line-height: 1.55; margin-bottom: 14px; }
+  .bulk-sacks { height: 100%; max-height: 190px; transform: scale(.85); transform-origin: 50% 100%; }
+
+  /* wider intro lines (one line instead of two) */
+  .wholesale .section-lead, .products .section-lead { max-width: 900px; }
+  .blog-teaser .section-head.split > div { max-width: 820px; }
+  .blog-teaser .section-lead { max-width: none; }
+  /* partner with us */
+  .p-ico { margin-bottom: 10px; }
+  .partner h3 { margin-bottom: 6px; }
+
+
+  /* contact: the enquiry form in three columns so it fits beside the contact list */
+  .enquiry { padding: 18px 22px; gap: 8px 14px; grid-template-columns: repeat(3, 1fr); align-items: end; }
+  .enquiry .field-row { display: contents; }
+  .enquiry h3 { grid-column: 1 / 3; font-size: 1.4rem; }
+  .enquiry .req-note { grid-column: 3; justify-self: end; margin: 0; }
+  .enquiry .chips, .enquiry .form-note, .enquiry .form-success { grid-column: 1 / -1; }
+  .enquiry > label:has(textarea) { grid-column: 1 / 3; }
+  .enquiry textarea { height: 64px; resize: vertical; }
+  .enquiry label { gap: 4px; }
+  .enquiry input, .enquiry select { padding: .62em .9em; }
+  .enquiry .chips legend { margin-bottom: 6px; }
+  .enquiry .chips span { padding: .4em .8em; font-size: .84rem; }
+  .enquiry .form-actions { grid-column: 3; display: grid; gap: 8px; }
+  .enquiry .form-actions .btn { justify-content: center; width: 100%; }
+  .enquiry .form-note:empty { display: none; }
+  .contact { padding-block: clamp(26px, 5vh, 120px); }
+  .contact-list { margin-top: 18px; gap: 10px; }
+  .c-item { padding: 12px 16px; }
+}
+/* a side gap wide enough for the floating WhatsApp button, so it never covers cards or buttons */
+@media (min-width: 1100px) and (max-height: 1200px) { .container { width: min(1200px, 100% - 128px); } }
+/* product cards: shorter on short screens so the whole row shows under its heading */
+@media (min-width: 1001px) and (max-height: 780px) {
+  .flip { height: 336px; }
+  .pc-stage { height: 180px; }
+  .pc-pouch { scale: .84; }
+}
+@media (min-width: 1001px) and (max-height: 660px) {
+  .flip { height: 316px; }
+  .pc-stage { height: 162px; }
+  .pc-pouch { scale: .76; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .step-orb.ico, .step-orb::before, .showcase-sway, .stamp-float, .stamp-text, .stamp-sheen::before { animation: none; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
