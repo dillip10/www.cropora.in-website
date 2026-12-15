@@ -280,6 +280,9 @@ p { margin: 0 0 1rem; }
 .hero-ring .pouch { transform: scale(var(--ps, 1)); transform-origin: 50% 100%; transition: transform .8s var(--ease); }
 .hero-ring .ring.swap .pouch { animation: packSwap 1s var(--ease); }
 @keyframes packSwap { from { transform: scale(var(--ps, 1)) rotateY(-360deg); } to { transform: scale(var(--ps, 1)) rotateY(0deg); } }
+/* phones: a gentle pop instead of the spin (a spinning side pack turns face-on and pokes past the screen edge) */
+@keyframes packPop { from { transform: scale(calc(var(--ps, 1) * .9)); opacity: .6; } 60% { transform: scale(calc(var(--ps, 1) * 1.03)); opacity: 1; } to { transform: scale(var(--ps, 1)); } }
+@media (max-width: 640px) { .hero-ring .ring.swap .pouch { animation-name: packPop; } }
 /* Pack-size toggle: solid white pill, full-opacity labels */
 .size-switch { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid rgba(30, 86, 49, .15); box-shadow: 0 8px 20px -14px rgba(30, 86, 49, .45); position: relative; z-index: 3; opacity: 1; }
 .size-switch button { border: 0; background: transparent; padding: .55em 1.25em; border-radius: 999px; font: 500 .9rem var(--font-body); color: rgba(30, 86, 49, .8); opacity: 1; cursor: pointer; transition: background .25s, color .25s; }
