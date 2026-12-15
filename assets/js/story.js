@@ -699,7 +699,13 @@
         var fan = q(s, ".cs-fan")[0];
         if (fan) {
           var ftl = gsap.timeline({ defaults: { ease: "none" },
-            scrollTrigger: { trigger: fan, start: "top 92%", end: "center 52%", scrub: 0.6 } });
+            scrollTrigger: { trigger: fan, start: "top 92%", scrub: 0.6,
+              // finish while the whole fan is still in view, a little above the bottom of the screen,
+              // so the packs settle lower down and never under the header (short screens: just below the header)
+              end: function () { var h = fan.offsetHeight;
+                return h < innerHeight * .45 ? "center 62%"            // small fan on a tall screen (phones, big monitors): long enough to enjoy
+                     : h < innerHeight - 160 ? "bottom bottom-=32"     // laptops: the whole fan in view, near the bottom
+                     : "top 86px"; } } });                             // very short screens: just below the header
           var fr = q(s, ".cs-range-title, .cs-range-note");
           if (fr.length) ftl.from(fr, { y: 24, opacity: 0, stagger: .06, duration: .25, ease: "power2.out" }, 0);
           q(fan, ".cs-fpack").forEach(function (p) {

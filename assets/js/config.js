@@ -12,11 +12,20 @@ window.CROPORA = {
   // Leave "" to hide the phone cards.
   phone: "+91 88951 76964",
 
+  // Bapu Store WhatsApp (the family wholesale business): every WhatsApp button on the Bapu Store page
+  // opens a chat with this number. Digits only, like whatsapp above. It is never shown as text.
+  // Leave "" to send Bapu Store chats to the Cropora WhatsApp instead.
+  bapuWhatsapp: "919938343364",
+
   // Emails
   salesEmail: "sales@cropora.in",
   supportEmail: "care@cropora.in",
 
   // Spice Journal stories are written at cropora.in/admin/ and saved in content/blog.json
+
+  // FSSAI licence or registration number for Cropora's packed spices, exactly as issued.
+  // The footer shows "FSSAI Lic. No. ..." only when this is filled in. Leave "" until it is issued.
+  fssai: "",
 
   // Business address shown in the footer (leave "" to hide)
   address: "Kundilo, Odisha, India",

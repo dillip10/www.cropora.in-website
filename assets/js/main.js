@@ -553,7 +553,11 @@
     if (a.getAttribute("href") === "#") a.href = "#contact";
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      window.open(waLink("Hello Cropora, I'd like to place an order / make an enquiry about your spices."), "_blank", "noopener");
+      // a link can carry its own opening message (the Bapu Store page does), and data-wa="bapu"
+      // goes to the Bapu Store WhatsApp when one is set in config.js
+      var text = a.getAttribute("data-wa-text") || "Hello Cropora, I'd like to place an order / make an enquiry about your spices.";
+      var to = a.getAttribute("data-wa") === "bapu" ? String(CFG.bapuWhatsapp || "").replace(/\D/g, "") : "";
+      window.open(to ? "https://wa.me/" + to + "?text=" + encodeURIComponent(text) : waLink(text), "_blank", "noopener");
     });
   });
   $$("[data-wa-label]").forEach(function (el) { el.textContent = "Chat with us"; });
@@ -572,6 +576,14 @@
     var lab = $("[data-phone-label]", a); if (lab) lab.textContent = phone;
   });
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  // FSSAI line: shown only when the licence number is set in config.js, never as a bare claim
+  var fssai = String(CFG.fssai || "").trim();
+  $$("[data-fssai]").forEach(function (li) {
+    if (!fssai) { li.hidden = true; return; }
+    li.innerHTML = (window.CroporaIcons ? CroporaIcons.svg("check") : "") + "<span></span>";
+    li.querySelector("span").textContent = "FSSAI Lic. No. " + fssai;
+    li.hidden = false;
+  });
   $$("[data-address]").forEach(function (el) {
     if (!CFG.address) { el.textContent = ""; return; }
     el.innerHTML = window.CroporaIcons ? CroporaIcons.box("map-pin") : "";
