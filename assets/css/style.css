@@ -523,15 +523,25 @@ button.pc-cue { display: inline-flex; align-items: center; justify-content: cent
 }
 .flip-front { display: flex; flex-direction: column; }
 .pc-stage { position: relative; height: 222px; display: grid; place-items: center; background: radial-gradient(circle at 50% 62%, rgba(255, 203, 77, .22), transparent 62%); }
-.pc-pouch { position: relative; width: 135px; height: 189px; transform-style: preserve-3d; transition: transform .7s var(--ease); z-index: 2; }
+.pc-pouch { position: relative; width: 135px; height: 189px; scale: var(--ps); transform-style: preserve-3d; transition: transform .7s var(--ease); z-index: 2; }
 .flip:hover .pc-pouch { transform: translateY(-8px) rotateY(-16deg) rotateX(4deg); }
 .mini-scale { position: absolute; top: 0; left: 0; width: 190px; height: 266px; transform: scale(.71); transform-origin: 0 0; transform-style: preserve-3d; }
-.pc-pile { position: absolute; bottom: 14px; width: 62px; height: 26px; border-radius: 50%; background: var(--seed) center/180%; -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); z-index: 3; }
-.pile-l { left: 6%; } .pile-r { right: 6%; width: 50px; }
-.pc-leaf { position: absolute; bottom: 30px; width: 30px; z-index: 1; fill: var(--leaf); transition: transform .7s var(--ease); }
+/* seed piles and leaves sit BEHIND the pack and are measured from its edges (--ps is the pack's scale, --lane
+   the free space beside it), so they never cover the pack at any card width; on hover they open outwards */
+.pc-stage { --ps: 1; --pw: calc(135px * var(--ps)); --foot: calc(50% - 94.5px * var(--ps)); --lane: calc((100% - var(--pw)) / 2); }
+.pc-pile { position: absolute; z-index: 1; bottom: calc(var(--foot) - 5px); width: min(70px, var(--lane) + 6px); aspect-ratio: 62 / 26; border-radius: 50%;
+  background: var(--seed) center/180%; -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent);
+  transition: transform .7s var(--ease); }
+.pile-l { right: calc(50% + var(--pw) / 2 - 14px); transform-origin: 100% 60%; }
+.pile-r { left: calc(50% + var(--pw) / 2 - 14px); transform-origin: 0 60%; width: min(58px, var(--lane) + 4px); }
+.pc-leaf { position: absolute; z-index: 0; bottom: calc(var(--foot) + 14px); width: min(34px, var(--lane) - 4px); aspect-ratio: 1; fill: var(--leaf); transition: transform .7s var(--ease); }
+.pc-leaf svg { display: block; width: 100%; height: 100%; }
 .pc-leaf .vein { fill: none; stroke: rgba(255,255,255,.6); stroke-width: 2; }
-.leaf-l { left: 8%; transform: rotate(-30deg); } .leaf-r { right: 8%; transform: scaleX(-1) rotate(-20deg); fill: var(--green); }
-.flip:hover .leaf-l { transform: rotate(-50deg) translateY(-6px); } .flip:hover .leaf-r { transform: scaleX(-1) rotate(-40deg) translateY(-6px); }
+.leaf-l { right: calc(50% + var(--pw) / 2 - 4px); transform-origin: 100% 100%; transform: rotate(6deg); }
+.leaf-l svg { transform: scaleX(-1); }                    /* the left leaf points up and away from the pack */
+.leaf-r { left: calc(50% + var(--pw) / 2 - 4px); transform-origin: 0 100%; transform: rotate(-6deg); fill: var(--green); }
+.flip:hover .leaf-l { transform: rotate(-12deg); } .flip:hover .leaf-r { transform: rotate(12deg); }
+.flip:hover .pile-l, .flip:hover .pile-r { transform: scale(1.14, 1.08); }
 .pc-body { padding: 10px 12px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; flex: 1; }
 .pc-body h3 { font: 600 1.05rem var(--font-body); color: var(--ink); }
 .pc-roman { font-size: .9rem; color: var(--muted); }
@@ -1117,16 +1127,16 @@ body[data-theme] .journal-hero,
 }
 /* a side gap wide enough for the floating WhatsApp button, so it never covers cards or buttons */
 @media (min-width: 1100px) and (max-height: 1200px) { .container { width: min(1200px, 100% - 128px); } }
+/* six product cards in a row: a little wider on big screens so the pack has room for its seeds and leaves */
+@media (min-width: 1300px) { .products > .container { width: min(1360px, 100% - 128px); } }
 /* product cards: shorter on short screens so the whole row shows under its heading */
 @media (min-width: 1001px) and (max-height: 780px) {
   .flip { height: 336px; }
-  .pc-stage { height: 180px; }
-  .pc-pouch { scale: .84; }
+  .pc-stage { height: 180px; --ps: .84; }
 }
 @media (min-width: 1001px) and (max-height: 660px) {
   .flip { height: 316px; }
-  .pc-stage { height: 162px; }
-  .pc-pouch { scale: .76; }
+  .pc-stage { height: 162px; --ps: .76; }
 }
 
 @media (prefers-reduced-motion: reduce) {
