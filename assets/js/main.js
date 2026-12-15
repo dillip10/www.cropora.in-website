@@ -81,6 +81,35 @@
     window.addEventListener("resize", function () { if (innerWidth > 1000 && nav.classList.contains("open")) setMenu(false); });
   }
 
+  /* ---------- "More" drop-down in the header (computers) ---------- */
+  var more = $(".nav-more"), moreBtn = $(".nav-more-btn");
+  if (more && moreBtn) {
+    var hoverable = window.matchMedia("(hover: hover) and (min-width: 1001px)"), shutTimer;
+    var setMore = function (open) {
+      clearTimeout(shutTimer);
+      more.classList.toggle("open", open);
+      moreBtn.setAttribute("aria-expanded", String(open));
+    };
+    moreBtn.addEventListener("click", function (e) {
+      // with a mouse the menu is already open from hovering, so a click keeps it open;
+      // touch screens and the keyboard (Enter / Space) toggle it
+      if (hoverable.matches && e.detail > 0) { setMore(true); return; }
+      setMore(!more.classList.contains("open"));
+    });
+    more.addEventListener("mouseenter", function () { if (hoverable.matches) setMore(true); });
+    more.addEventListener("mouseleave", function () { if (hoverable.matches) shutTimer = setTimeout(function () { setMore(false); }, 220); });
+    more.addEventListener("keydown", function (e) {
+      var items = $$(".nav-more-list a", more), i = items.indexOf(document.activeElement);
+      if (e.key === "Escape" && more.classList.contains("open")) { e.preventDefault(); setMore(false); moreBtn.focus(); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); setMore(true); (items[i + 1] || items[0]).focus(); }
+      else if (e.key === "ArrowUp" && i > -1) { e.preventDefault(); (items[i - 1] || moreBtn).focus(); }
+    });
+    // close when focus or a click goes anywhere outside it, or after choosing a link
+    more.addEventListener("focusout", function (e) { if (!more.contains(e.relatedTarget)) setMore(false); });
+    document.addEventListener("click", function (e) { if (!more.contains(e.target)) setMore(false); });
+    $$(".nav-more-list a", more).forEach(function (a) { a.addEventListener("click", function () { setMore(false); }); });
+  }
+
   /* ---------- Active nav link ---------- */
   var navLinks = $$('.main-nav a[href^="#"]');
   if (navLinks.length && "IntersectionObserver" in window) {
@@ -88,6 +117,7 @@
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
+        if (moreBtn) moreBtn.classList.toggle("has-current", !!$(".nav-more-list a.active, .nav-more-list a[aria-current]"));
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     navLinks.forEach(function (a) { var s = $(a.getAttribute("href")); if (s) secObs.observe(s); });

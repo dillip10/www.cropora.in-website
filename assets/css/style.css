@@ -144,6 +144,36 @@ p { margin: 0 0 1rem; }
 .main-nav a[aria-current="page"] { color: #1E5631; font-weight: 600; }
 .main-nav a[aria-current="page"]::after { transform: scaleX(1); opacity: 1; }
 .main-nav .nav-blog { color: var(--earth); }
+/* "More" drop-down: Spice Journal, About Us and Our Journey live here on computers */
+.nav-more { position: relative; display: flex; }
+.nav-more-btn { position: relative; display: inline-flex; align-items: center; gap: 4px; padding: .55em .9em; border: 0; background: none; cursor: pointer;
+  font: 500 .93rem var(--font-body, inherit); color: var(--forest); white-space: nowrap; transition: color .3s; }
+.nav-more-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.nav-more.open .nav-more-btn svg { transform: rotate(180deg); }
+.nav-more-btn::after { content: ""; position: absolute; left: .9em; right: .9em; bottom: 2px; height: 2px; background: #1E5631; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease), opacity .3s; }
+.nav-more-btn:hover, .nav-more.open .nav-more-btn { color: #1E5631; }
+.nav-more-btn:hover::after { transform: scaleX(1); opacity: .35; }
+.nav-more-btn.has-current { color: #1E5631; font-weight: 600; }
+.nav-more-btn.has-current::after { transform: scaleX(1); opacity: 1; }
+.nav-more-list { position: absolute; top: calc(100% + 12px); left: 50%; z-index: 5; display: flex; flex-direction: column; gap: 2px; min-width: 236px; padding: 8px;
+  background: #fffdf7; border: 1px solid rgba(30,86,49,.1); border-radius: 16px; box-shadow: 0 18px 40px -12px rgba(15,77,28,.28);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity .22s, transform .22s var(--ease), visibility 0s linear .22s; }
+.nav-more-list::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }   /* keeps the menu open while the mouse moves down to it */
+.nav-more.open .nav-more-list { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .22s, transform .22s var(--ease), visibility 0s; }
+.main-nav .nav-more-list a { display: grid; gap: 1px; padding: .6em .85em; border-radius: 11px; white-space: nowrap; transition: background .2s; }
+.main-nav .nav-more-list a::after { display: none; }
+.main-nav .nav-more-list a:hover, .main-nav .nav-more-list a:focus-visible { background: rgba(30,86,49,.07); }
+.main-nav .nav-more-list a.active, .main-nav .nav-more-list a[aria-current="page"] { background: rgba(30,86,49,.1); }
+.nm-t { font-weight: 600; font-size: .95rem; }
+.nm-d { font-weight: 400; font-size: .78rem; color: #6b6b5c; }
+@media (max-width: 1000px) {
+  /* phones and tablets: the full-screen menu simply lists every link */
+  .nav-more, .nav-more-list { display: contents; }
+  .nav-more-btn, .nm-d { display: none; }
+  .nav-more-list { visibility: inherit; opacity: 1; transform: none; }
+  .main-nav .nav-more-list a { display: block; padding: .3em 1em; border-radius: 0; background: none; }
+  .nm-t { font: inherit; }
+}
 .menu-toggle { display: none; }
 
 /* ---------- Hero ---------- */
@@ -910,9 +940,11 @@ body[data-theme] .journal-hero,
   .main-nav { gap: 2px; }
   .main-nav a { padding: .5em .6em; font-size: .88rem; }
   .main-nav a::after { left: .6em; right: .6em; }
+  .nav-more-btn { padding: .5em .6em; font-size: .88rem; }
+  .nav-more-btn::after { left: .6em; right: .6em; }
   .brand img { width: 130px; }
 }
-@media (max-width: 1160px) {
+@media (max-width: 1000px) {   /* the shorter menu leaves room for the WhatsApp button down to tablet width */
   .nav-cta { display: none; }
 }
 @media (max-width: 1080px) {

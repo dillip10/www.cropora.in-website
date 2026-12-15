@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- FONTS: Nunito (warm headings) + Poppins (body). Change here and in --cs-font-* in story.css -->
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/story.css?v=4">
+  <link rel="stylesheet" href="assets/css/story.css?v=7">
 </head>
 <body class="cs-page">
 
@@ -45,9 +45,16 @@
   <nav class="cs-nav" aria-label="Main">
     <a href="index.html">Home</a>
     <a href="index.html#products">Products</a>
-    <a href="blog.html">Spice Journal</a>
-    <a href="bapu-store.html">Bapu Store</a>
-    <a href="index.html#contact">Contact</a>
+    <a href="blog.html" class="cs-nav-blog">Spice Journal</a>
+    <a href="index.html#story">About Us</a>
+    <div class="cs-more">
+      <button class="cs-more-btn has-current" type="button" aria-expanded="false" aria-controls="csMore">More <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="cs-more-list" id="csMore">
+        <a href="story.html" aria-current="page"><span class="nm-t">Our Journey</span><span class="nm-d">From crop to kitchen</span></a>
+        <a href="bapu-store.html"><span class="nm-t">Bapu Store</span><span class="nm-d">Our family wholesale shop</span></a>
+        <a href="index.html#contact"><span class="nm-t">Contact</span><span class="nm-d">Orders, enquiries and directions</span></a>
+      </div>
+    </div>
   </nav>
   <a href="index.html#contact" class="cs-btn cs-btn-green" data-wa>Enquire on WhatsApp</a>
 </header>
@@ -1063,6 +1070,6 @@
 <!-- GSAP + ScrollTrigger. If these fail to load, the story still shows as still pictures. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/js/story.js?v=7" defer></script>
+<script src="assets/js/story.js?v=9" defer></script>
 </body>
 </html>

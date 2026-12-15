@@ -82,8 +82,28 @@
 .cs-header.is-scrolled { background: rgba(255, 253, 247, .95); box-shadow: 0 14px 34px -16px rgba(15, 77, 28, .5); }
 .cs-brand img { display: block; height: 46px; width: auto; }
 .cs-nav { display: flex; gap: 26px; margin-left: auto; }
-.cs-nav a { color: var(--cs-forest); text-decoration: none; font: 500 .95rem var(--cs-font-body); }
+.cs-nav a { color: var(--cs-forest); text-decoration: none; font: 500 .95rem var(--cs-font-body); white-space: nowrap; }
 .cs-nav a:hover { color: var(--cs-green); text-decoration: underline; text-underline-offset: 5px; }
+.cs-nav { align-items: center; }
+.cs-nav .cs-nav-blog { color: var(--cs-soil); }
+/* "More" drop-down, matching the other pages */
+.cs-more { position: relative; }
+.cs-more-btn { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--cs-forest); font: 500 .95rem var(--cs-font-body); }
+.cs-more-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.cs-more.open .cs-more-btn svg { transform: rotate(180deg); }
+.cs-more-btn:hover { color: var(--cs-green); }
+.cs-more-btn.has-current { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.cs-more-btn:focus-visible { outline: 3px solid var(--cs-sun); outline-offset: 3px; border-radius: 6px; }
+.cs-more-list { position: absolute; top: calc(100% + 16px); left: 50%; z-index: 5; display: flex; flex-direction: column; gap: 2px; min-width: 236px; padding: 8px;
+  background: #fffdf7; border: 1px solid rgba(15, 77, 28, .1); border-radius: 16px; box-shadow: 0 18px 40px -12px rgba(15, 77, 28, .28);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity .22s, transform .22s, visibility 0s linear .22s; }
+.cs-more-list::before { content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }   /* keeps it open while the mouse moves down */
+.cs-more.open .cs-more-list { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .22s, transform .22s, visibility 0s; }
+.cs-nav .cs-more-list a { display: grid; gap: 1px; padding: .6em .85em; border-radius: 11px; white-space: nowrap; transition: background .2s; }
+.cs-nav .cs-more-list a:hover, .cs-nav .cs-more-list a:focus-visible { background: rgba(15, 77, 28, .07); text-decoration: none; }
+.cs-nav .cs-more-list a[aria-current="page"] { background: rgba(15, 77, 28, .1); }
+.cs-more-list .nm-t { font-weight: 600; font-size: .95rem; }
+.cs-more-list .nm-d { font-weight: 400; font-size: .78rem; color: #6b6b5c; }
 
 .cs-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5em;
@@ -293,7 +313,9 @@
 }
 @media (max-width: 1000px) and (min-width: 768px) {
   .cs-inner { grid-template-columns: 1fr 72px 1fr; }
-  .cs-nav { gap: 16px; }
+  .cs-nav { gap: 12px; }
+  .cs-nav a, .cs-more-btn { font-size: .86rem; }
+  .cs-header .cs-btn { padding: .65em 1.05em; font-size: .84rem; white-space: nowrap; }
 }
 @media (max-width: 767px) {
   .cs-header { top: 8px; width: calc(100% - 16px); gap: 10px; padding: 6px 6px 6px 14px; }
@@ -593,6 +615,15 @@
   :root { --cs-lane: 312px; }
   .cs-inner, .cs-soil-inner, .cs-range { padding-right: max(32px, calc(var(--cs-lane) - (100vw - 1180px) / 2)); }
   .cs-jr { padding-right: max(32px, calc(var(--cs-lane) - (100vw - 1080px) / 2)); }
+  /* centred blocks: same space on both sides as the guide's lane, so they sit on the page centre */
+  :root { --cs-pr: max(32px, calc(var(--cs-lane) - (100vw - 1180px) / 2)); --cs-prj: max(32px, calc(var(--cs-lane) - (100vw - 1080px) / 2)); }
+  .cs-range { padding-left: var(--cs-pr); }
+  .cs-close { position: relative; left: calc((var(--cs-pr) - 32px) / 2); max-width: min(760px, calc(min(1180px, 100vw) - 2 * var(--cs-pr))); }
+  .cs-jr-head, .cs-trio, .cs-vision { left: calc((var(--cs-prj) - 32px) / 2); }
+  .cs-jr-head { max-width: min(760px, calc(min(1080px, 100vw) - 2 * var(--cs-prj))); }
+  .cs-vision { max-width: min(820px, calc(min(1080px, 100vw) - 2 * var(--cs-prj))); }
+  .cs-trio { max-width: calc(min(1080px, 100vw) - 2 * var(--cs-prj)); margin-left: auto; margin-right: auto; }
+  .cs-foot-grid, .cs-foot-bottom { margin-right: calc(32px - var(--cs-pr)); }   /* the guide has left by the footer */
   .cs-inner { grid-template-columns: 1fr 56px 1fr; }
   .cs-guide { right: 14px; bottom: 8px; }
   .cs-guy { width: 96px; }
