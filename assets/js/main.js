@@ -114,19 +114,39 @@
     var ring = $(".ring", stage), scene = $(".ring-scene", stage);
     var n = PRODUCTS.length, step = 360 / n;
     var big = stage.classList.contains("hero-ring");   // hero packs are 22% larger, so the ring is wider
-    var radius = function () { return innerWidth < 640 ? (big ? 240 : 210) : (big ? 320 : 270); };
+    // Ring size: the same tight spacing on every screen (radius = 0.95 x pack width: neighbours
+    // nearly touch, no big gaps, no pile-ups), then the whole ring shrinks if needed to stay on screen.
+    // Measured: at this spacing the ring reaches about scale x 0.95 x pack width either side of its centre.
+    var R = 0, Rnow = 0, S = 1;
+    function fitRing() {
+      var ps = parseFloat(getComputedStyle(stage).getPropertyValue("--ps")) || 1;  // 0.86 while the 50 g packs show
+      var base = innerWidth < 640 ? 0.82 : 1, pw = scene.offsetWidth || (big ? 232 : 190);
+      var rc = stage.getBoundingClientRect(), cx = rc.width > 50 ? rc.left + rc.width / 2 : innerWidth / 2;
+      var avail = Math.min(cx, innerWidth - cx) - 10;
+      var r100 = 0.95 * pw;
+      S = Math.max(0.5, Math.min(base, avail / (0.97 * pw)));
+      R = Math.round(r100 * ps);   // smaller packs sit closer together, so the spacing looks the same
+    }
     ring.innerHTML = PRODUCTS.map(function (p, i) {
       return '<div class="pouch-slot" data-i="' + i + '">' + pouchHTML(p, weight) + "</div>";
     }).join("");
     var slots = $$(".pouch-slot", ring);
     function placeSlots() {
-      var r = radius();
-      slots.forEach(function (s, i) { s.style.transform = "rotateY(" + (i * step) + "deg) translateZ(" + r + "px)"; });
+      fitRing();
+      if (!Rnow) setRadius(R);
     }
+    function setRadius(r) {
+      Rnow = r;
+      slots.forEach(function (s, i) { s.style.transform = "rotateY(" + (i * step) + "deg) translateZ(" + r.toFixed(1) + "px)"; });
+    }
+    stage.addEventListener("ringresize", placeSlots);   // sent when the 100 g / 50 g switch changes the pack size
     placeSlots();
     window.addEventListener("resize", placeSlots);
 
-    var angle = 0, vel = reduceMotion ? 0 : 0.18, auto = reduceMotion ? 0 : 0.18, dragging = false, lastX = 0, tiltX = -8, targetTiltX = -8;
+    // Auto-spin speed in degrees per 60 Hz frame (0.1 = one full turn in about a minute).
+    // The loop below scales by real elapsed time, so 90/120 Hz phones don't spin faster.
+    var SPIN_SPEED = 0.1;
+    var angle = 0, vel = reduceMotion ? 0 : SPIN_SPEED, auto = reduceMotion ? 0 : SPIN_SPEED, dragging = false, lastX = 0, tiltX = -8, targetTiltX = -8;
     var AUTO = auto, target = null, resumeAt = 0;
     // Arrow buttons beside the ring: turn exactly one pack, then pause the auto-spin for a few seconds
     function go(dir) {
@@ -147,18 +167,21 @@
     stage.addEventListener("pointercancel", endDrag);
     stage.addEventListener("pointerleave", function () { targetTiltX = -8; });
 
-    var scaleBase = function () { return innerWidth < 640 ? " scale(.82)" : ""; };
-    (function spin() {
+    var lastT = 0;
+    (function spin(t) {
+      // f = elapsed time in 60 Hz frames (1 on a normal screen, 0.5 at 120 Hz), capped after tab switches
+      var f = lastT && t ? Math.min(3, (t - lastT) / 16.667) : 1; lastT = t || 0;
       if (target !== null) {
-        var d = target - angle; angle += d * (reduceMotion ? 1 : 0.12);
+        var d = target - angle; angle += d * (reduceMotion ? 1 : 1 - Math.pow(0.88, f));
         if (Math.abs(d) < 0.05) { angle = target; target = null; }
       } else if (!dragging) {
         if (resumeAt && Date.now() > resumeAt) { auto = AUTO; resumeAt = 0; }
-        vel += (auto - vel) * 0.03; angle += vel;
+        vel += (auto - vel) * (1 - Math.pow(0.97, f)); angle += vel * f;
       }
-      tiltX += (targetTiltX - tiltX) * 0.08;
-      ring.style.transform = "translateZ(-" + radius() + "px) rotateY(" + angle + "deg)";
-      scene.style.transform = "rotateX(" + tiltX + "deg)" + scaleBase();
+      tiltX += (targetTiltX - tiltX) * (1 - Math.pow(0.92, f));
+      if (Math.abs(R - Rnow) > 0.2) setRadius(reduceMotion ? R : Rnow + (R - Rnow) * (1 - Math.pow(0.93, f)));
+      ring.style.transform = "translateZ(-" + Rnow.toFixed(1) + "px) rotateY(" + angle + "deg)";
+      scene.style.transform = "rotateX(" + tiltX + "deg) scale(" + S.toFixed(3) + ")";
       requestAnimationFrame(spin);
     })();
   }
@@ -172,6 +195,7 @@
       sizeIdx = SIZES.indexOf(w);
       sizeBtns.forEach(function (b) { var on = b.getAttribute("data-w") === w; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); });
       heroRing.style.setProperty("--ps", SIZE_SCALE[w]);
+      heroRing.dispatchEvent(new Event("ringresize"));
       $$(".pouch-photo img", heroRing).forEach(function (im) { im.src = im.getAttribute("src").replace(/-(100g|50g)\.jpg(\?.*)?$/, "-" + w + ".jpg?v=" + PACK_V); });
       if (!reduceMotion) { ringEl.classList.remove("swap"); void ringEl.offsetWidth; ringEl.classList.add("swap"); }
     };

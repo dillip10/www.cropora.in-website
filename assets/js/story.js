@@ -188,7 +188,15 @@
       guyBtn.setAttribute("aria-expanded", String(open));
       clearTimeout(sayTimer);
       if (open) sayTimer = setTimeout(function () { openBubble(false); }, mobileMQ.matches ? 6500 : 8500);  // tuck away after a moment; tap the character to see it again
+      openedAt = open ? Date.now() : 0; openedY = window.scrollY;
     }
+    // on phones the bubble covers the text, so it also tucks away once the reader scrolls on
+    var openedAt = 0, openedY = 0;
+    function onScrollTuck() {
+      if (openedAt && mobileMQ.matches && Date.now() - openedAt > 1500 && Math.abs(window.scrollY - openedY) > 140) openBubble(false);
+    }
+    window.addEventListener("scroll", onScrollTuck, { passive: true });
+    offs.push(function () { window.removeEventListener("scroll", onScrollTuck); });
     function wave() {
       if (!guide) return;
       guide.classList.remove("is-waving"); void guide.offsetWidth; guide.classList.add("is-waving");

@@ -419,7 +419,8 @@ p { margin: 0 0 1rem; }
 .photo-shine { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.35), transparent 45%); opacity: 0; transition: opacity .4s; }
 [data-tilt]:hover .photo-shine { opacity: 1; }
 /* Our Story seal: perspective container > floating layer > milk-white badge (gold double ring, spinning text, raised logo) */
-.stamp-3d { position: absolute; z-index: 3; width: 156px; height: 156px; right: -26px; bottom: -40px; perspective: 900px; transform-style: preserve-3d; }
+/* sized from the photo's width (packs fill its middle band), so the seal sits in the free bottom-right corner on every screen */
+.stamp-3d { position: absolute; z-index: 3; width: clamp(84px, 23%, 156px); height: auto; aspect-ratio: 1; right: -3%; bottom: -11%; perspective: 900px; transform-style: preserve-3d; }
 .stamp-float { width: 100%; height: 100%; transform-style: preserve-3d; animation: stampFloat 6s ease-in-out infinite; }
 .stamp-3d:hover .stamp-float { animation-play-state: paused; }
 @keyframes stampFloat {
@@ -914,7 +915,6 @@ body[data-theme] .journal-hero,
   .hl-a { top: auto; bottom: 30%; right: 3%; }
   .hero-copy { max-width: none; }
   .story-visual { max-width: 560px; }
-  .stamp-3d { right: 10px; }
   .journey-steps { grid-template-columns: repeat(2, 1fr); row-gap: 50px; }
   .journey-line { display: none; }
   .post-grid { grid-template-columns: repeat(2, 1fr); }
@@ -933,8 +933,8 @@ body[data-theme] .journal-hero,
   .container { width: calc(100% - 32px); }
   .section { padding: 84px 0; }
   .ring-stage { height: 400px; }
-  .hero-ring { height: 410px; }
-  .ring-arrow { top: 200px; width: 40px; height: 40px; margin-top: -20px; }
+  .hero-ring { height: 350px; }
+  .ring-arrow { top: 175px; width: 40px; height: 40px; margin-top: -20px; }
   .ring-arrow.prev { left: 0; } .ring-arrow.next { right: 0; }
   .hero-wrap { padding-inline: 16px; }
   .hero-trust { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; }
@@ -952,13 +952,20 @@ body[data-theme] .journal-hero,
   .family-card, .why-card { padding: 16px; }
   .why-card:nth-child(2), .why-card:nth-child(4), .why-card.in:nth-child(2), .why-card.in:nth-child(4) { transform: none; }
   .post-grid, .partner-grid, .post-grid.home-grid { grid-template-columns: 1fr; }
-  .theme-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 4px 16px 10px; scrollbar-width: none; }
-  .theme-tabs::-webkit-scrollbar { display: none; }
-  .theme-tabs button { flex-shrink: 0; }
+  /* topic tabs wrap onto extra rows instead of running off the edge of the screen */
+  .theme-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 26px; }
+  .theme-tabs button { justify-content: flex-start; min-width: 0; gap: .35em; padding: .55em .7em; font-size: .76rem; white-space: nowrap; }
+  .theme-tabs small { margin-left: auto; }
   .post-card.big h3 { font-size: 1.4rem; }
   .post-card.big .post-body { padding: 22px; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .flip { height: 374px; }
+  .flip { height: 400px; }
+  /* card backs on phones: "Back" sits on its own row above the name, so long names never run under it */
+  .flip-back { padding: 14px 12px; }
+  .flip-back .fb-close { position: static; align-self: flex-end; margin: -2px -2px 4px 0; padding: .3em .7em; font-size: .72rem; }
+  .flip-back h3 { padding-right: 0; font-size: 1.02rem; }
+  .flip-back ul { font-size: .74rem; line-height: 1.4; }
+  .flip-back .btn { flex-shrink: 0; padding: .6em .8em; }
   .pc-pile, .pc-leaf { display: none; }
   .journey-steps { grid-template-columns: 1fr; }
   .field-row { grid-template-columns: 1fr; }
@@ -969,7 +976,6 @@ body[data-theme] .journal-hero,
   .process li::after { display: none; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { padding-right: 76px; }
-  .stamp-3d { width: 132px; height: 132px; bottom: -30px; }
   .wa-float { right: 16px; bottom: 16px; }
   .to-top { right: 23px; bottom: 86px; }
 }
