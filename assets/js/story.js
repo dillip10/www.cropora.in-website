@@ -880,3 +880,12 @@
   more.addEventListener("focusout", function (e) { if (!more.contains(e.relatedTarget)) set(false); });
   document.addEventListener("click", function (e) { if (!more.contains(e.target)) set(false); });
 })();
+
+/* Floating WhatsApp button: shown once the visitor has scrolled past most of the first screen */
+(function () {
+  var wa = document.querySelector(".cs-wa-float");
+  if (!wa) return;
+  var tick = function () { wa.classList.toggle("show", window.scrollY > window.innerHeight * 0.6); };
+  window.addEventListener("scroll", tick, { passive: true });
+  tick();
+})();

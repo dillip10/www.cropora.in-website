@@ -657,3 +657,25 @@
   .cs-guy { width: 88px; }
   .cs-guide .cs-bubble { max-width: 220px; margin: 0 -10px 64px 0; padding: 11px 30px 11px 13px; font-size: .86rem; }
 }
+
+/* ===== Floating WhatsApp button (bottom-left here: the story guide lives bottom-right) ===== */
+.cs-wa-float { position: fixed; left: 18px; bottom: 18px; z-index: 45; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; background: #25d366; box-shadow: 0 12px 26px -8px rgba(37, 211, 102, .7); transition: transform .3s; }
+.cs-wa-float svg { width: 29px; fill: #fff; }
+.cs-wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1; animation: cs-wa-pulse 2.2s ease-out infinite; }
+.cs-wa-float:hover, .cs-wa-float:focus-visible { transform: scale(1.08) rotate(-8deg); }
+@keyframes cs-wa-pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(1.9); opacity: 0; } }
+@media (max-width: 767px) { .cs-wa-float { left: 12px; bottom: 12px; width: 50px; height: 50px; } .cs-wa-float svg { width: 26px; } }
+@media (prefers-reduced-motion: reduce) { .cs-wa-float::before { animation: none; } }
+/* shows once the visitor scrolls past the first screen (story.js), so it never covers the opening links */
+.cs-wa-float { opacity: 0; visibility: hidden; transform: translateY(16px) scale(.9); transition: transform .4s, opacity .4s, visibility .4s; }
+.cs-wa-float.show { opacity: 1; visibility: visible; transform: none; }
+.cs-wa-float.show:hover, .cs-wa-float.show:focus-visible { transform: scale(1.08) rotate(-8deg); }
+/* phones: the header keeps a Contact pill where the WhatsApp button used to be */
+@media (max-width: 767px) {
+  .cs-nav { display: flex; margin-left: auto; gap: 0; }
+  .cs-nav > :not(.cs-nav-contact) { display: none; }
+  .cs-nav .cs-nav-contact { padding: .6em 1.1em; border-radius: 999px; background: var(--cs-forest); color: #fff; font-size: .82rem; font-weight: 600;
+    box-shadow: 0 10px 22px -12px rgba(15, 77, 28, .8); }
+  .cs-nav .cs-nav-contact:hover { color: #fff; text-decoration: none; background: var(--cs-green); }
+}

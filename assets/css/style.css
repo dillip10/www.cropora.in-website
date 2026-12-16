@@ -1276,3 +1276,63 @@ body[data-theme] .journal-hero,
 .family-card h3 .fc-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(31, 122, 46, .35); text-underline-offset: 4px; }
 .family-card h3 .fc-link:hover { color: var(--green); text-decoration-color: currentColor; }
 .bs-steps a { color: var(--sun); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Pack sizes on phones: the bulk & custom card fits the screen (sacks scale, text wraps) ===== */
+@media (max-width: 640px) {
+  .bulk-card { padding: 24px 20px 26px; gap: 14px; }
+  .bulk-card > div { min-width: 0; }
+  .bulk-sacks { height: 150px; gap: 8px; }
+  .sack { width: 29%; max-width: 100px; height: 112px; }
+  .sack.s2 { width: 32%; max-width: 108px; height: 134px; }
+  .sack::before { width: 40%; height: 20px; top: -11px; }
+  .sack span { font-size: .58rem; letter-spacing: .1em; padding: .25em .4em; }
+  .bulk-card h3 { font-size: 1.35rem; line-height: 1.25; }
+  .bulk-card p { font-size: .92rem; line-height: 1.6; margin-bottom: 16px; }
+  .bulk-card .btn { width: 100%; justify-content: center; }
+  .range-tabs { max-width: 100%; }
+  .range-tabs button { padding: .65em 1em; }
+}
+
+/* ===== Language switch (home page): English / ଓଡ଼ିଆ / हिन्दी ===== */
+.lang-switch { position: relative; flex: none; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 12px 0 11px; border: 1px solid rgba(30,86,49,.18); border-radius: 999px;
+  background: #fffdf7; color: var(--forest); font: 600 .86rem var(--font-body); cursor: pointer; white-space: nowrap;
+  box-shadow: 0 4px 14px -8px rgba(15,77,28,.35); transition: border-color .25s, box-shadow .25s; }
+.lang-btn:hover, .lang-switch.open .lang-btn { border-color: rgba(30,86,49,.45); box-shadow: 0 8px 20px -10px rgba(15,77,28,.45); }
+.lang-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lang-globe { width: 19px; height: 19px; }
+.lang-chev { width: 14px; height: 14px; stroke-width: 2.2; transition: transform .3s var(--ease); }
+.lang-switch.open .lang-chev { transform: rotate(180deg); }
+.lang-cur { line-height: 1; }
+.lang-menu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 120; min-width: 176px; margin: 0; padding: 6px; list-style: none;
+  background: #fffdf7; border: 1px solid rgba(30,86,49,.12); border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(15,77,28,.3);
+  opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .2s, transform .2s var(--ease), visibility 0s linear .2s; }
+.lang-switch.open .lang-menu { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s var(--ease), visibility 0s; }
+.lang-menu button { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 12px; padding: .6em .8em; border: 0; border-radius: 9px;
+  background: none; color: var(--forest); font: 500 .95rem var(--font-body); text-align: left; cursor: pointer; }
+.lang-menu button small { font-size: .74rem; color: #6b6b5e; }
+.lang-menu button:hover, .lang-menu button:focus-visible { background: #f1ead8; outline: none; }
+.lang-menu button[aria-checked="true"] { background: #e6efdf; font-weight: 700; }
+.lang-menu button[aria-checked="true"]::after { content: "✓"; margin-left: auto; color: #1E5631; }
+.lang-menu button[lang="or"] span { font-family: "Noto Sans Oriya", var(--font-body); }
+.lang-menu button[lang="hi"] span { font-family: "Noto Sans Devanagari", var(--font-body); }
+.lang-cur:lang(or), html:lang(or) .lang-cur { font-family: "Noto Sans Oriya", var(--font-body); }
+html:lang(hi) .lang-cur { font-family: "Noto Sans Devanagari", var(--font-body); }
+@media (max-width: 1000px) {
+  .lang-switch { margin-left: auto; }
+  .lang-switch + .menu-toggle { margin-left: 10px; }
+  .lang-btn { height: 46px; border-radius: 14px; }
+}
+@media (max-width: 380px) {
+  .lang-btn { padding: 0 9px; gap: 4px; }
+  .lang-chev { display: none; }
+}
+
+/* ===== Odia and Hindi text: the display font (Fraunces) has no Odia or Devanagari letters ===== */
+html:lang(or) { --font-display: "Fraunces", "Noto Sans Oriya", Georgia, serif; --font-body: "Poppins", "Noto Sans Oriya", system-ui, sans-serif; }
+html:lang(hi) { --font-display: "Fraunces", "Noto Sans Devanagari", Georgia, serif; --font-body: "Poppins", "Noto Sans Devanagari", system-ui, sans-serif; }
+/* letter-spacing and capitals break the joined Odia/Hindi letters; a little more line height for the vowel marks */
+html:lang(or) [data-i18n], html:lang(hi) [data-i18n] { letter-spacing: normal; }
+html:lang(or) .eyebrow, html:lang(hi) .eyebrow { letter-spacing: .02em; }
+html:lang(or) p, html:lang(hi) p, html:lang(or) li, html:lang(hi) li { line-height: 1.75; }
+html:lang(or) h1, html:lang(or) h2, html:lang(or) h3, html:lang(hi) h1, html:lang(hi) h2, html:lang(hi) h3 { line-height: 1.3; }

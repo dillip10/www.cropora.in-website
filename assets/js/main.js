@@ -339,17 +339,17 @@
             '<div class="pc-body">' +
               '<h3>' + p.name + '</h3>' +
               '<span class="pc-roman"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></span>' +
-              '<div class="pc-sizes"><span>50 g</span><span>100 g</span><span>Bulk</span></div>' +
-              '<button type="button" class="pc-cue" aria-expanded="false" aria-controls="fb-' + p.id + '" aria-label="' + p.name + ': view kitchen uses">View uses <span class="arrow" aria-hidden="true">→</span></button>' +
+              '<div class="pc-sizes"><span>50 g</span><span>100 g</span><span data-i18n="pc.bulk">Bulk</span></div>' +
+              '<button type="button" class="pc-cue" aria-expanded="false" aria-controls="fb-' + p.id + '" aria-label="' + p.name + ': view kitchen uses"><span data-i18n="pc.view">View uses</span> <span class="arrow" aria-hidden="true">→</span></button>' +
             '</div>' +
           '</div>' +
           '<div class="flip-face flip-back" id="fb-' + p.id + '" inert>' +
-            '<button type="button" class="fb-close" aria-label="Back to the ' + p.name + ' card">← Back</button>' +
+            '<button type="button" class="fb-close" aria-label="Back to the ' + p.name + ' card" data-i18n="pc.back">← Back</button>' +
             '<h3>' + p.name + '</h3>' +
             '<p class="fb-sub"><span class="od">' + p.od + '</span> · <span class="hi">' + p.hi + '</span></p>' +
-            '<h4>Kitchen uses</h4><ul>' + p.uses.map(function (u) { return "<li>" + u + "</li>"; }).join("") + '</ul>' +
-            '<h4>Packs</h4><ul><li>50 g · 100 g</li><li>Custom size for bulk orders</li></ul>' +
-            '<a href="#contact" class="btn" data-enquire="' + p.name + '">Enquire →</a>' +
+            '<h4 data-i18n="pc.uses">Kitchen uses</h4><ul>' + p.uses.map(function (u, k) { return '<li data-i18n="p.' + p.id + '.u.' + k + '">' + u + "</li>"; }).join("") + '</ul>' +
+            '<h4 data-i18n="pc.packs">Packs</h4><ul><li data-i18n="pc.packs1">50 g · 100 g</li><li data-i18n="pc.packs2">Custom size for bulk orders</li></ul>' +
+            '<a href="#contact" class="btn" data-enquire="' + p.name + '" data-i18n="pc.enquire">Enquire →</a>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -590,7 +590,7 @@
       window.open(to ? "https://wa.me/" + to + "?text=" + encodeURIComponent(text) : waLink(text), "_blank", "noopener");
     });
   });
-  $$("[data-wa-label]").forEach(function (el) { el.textContent = "Chat with us"; });
+  $$("[data-wa-label]").forEach(function (el) { el.textContent = "Chat with us"; if (!el.hasAttribute("data-i18n")) el.setAttribute("data-i18n", "ct.chat"); });
   $$("[data-mail]").forEach(function (a) {
     var addr = a.getAttribute("data-mail") === "sales" ? CFG.salesEmail : CFG.supportEmail;
     if (!addr) return;
@@ -627,6 +627,8 @@
 
   /* ---------- Enquiry form ---------- */
   var form = $("#enquiryForm");
+  // text in the chosen language (i18n.js); English when no translation is set
+  var tr = function (k, en) { var v = window.CroporaI18n && window.CroporaI18n.t(k); return v != null ? v : en; };
   if (form) {
     var note = $(".form-note", form), success = $(".form-success", form), via = "wa";
     $$("input[required]", form).forEach(function (inp) {
@@ -642,7 +644,7 @@
         return bad;
       });
       success.hidden = true;
-      if (missing.length) { note.textContent = "Please fill in the required fields marked *."; f[missing[0]].focus(); return; }
+      if (missing.length) { note.textContent = tr("f.err", "Please fill in the required fields marked *."); f[missing[0]].focus(); return; }
       note.textContent = "";
       var products = $$('input[name="products"]:checked', form).map(function (c) { return c.value; });
       var lines = [
@@ -668,8 +670,8 @@
         else { location.href = "mailto:" + mailTo + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text); app = "your email app"; }
       }
       // Inline confirmation. The site has no server: the enquiry is handed to WhatsApp / email, where it is sent.
-      $(".fs-title", success).textContent = "Thank you, " + name + "!";
-      $(".fs-text", success).textContent = "Your enquiry is ready in " + app + ". Press Send there and our team will reply within one working day.";
+      $(".fs-title", success).textContent = tr("f.thanks", "Thank you, {name}!").replace("{name}", name);
+      $(".fs-text", success).textContent = tr("f.ready", "Your enquiry is ready in {app}. Press Send there and our team will reply within one working day.").replace("{app}", app);
       success.hidden = false;
     });
   }
